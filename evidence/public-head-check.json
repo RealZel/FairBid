@@ -1,0 +1,8 @@
+{
+  "checkedAtUtc": "2026-12-29T20:55:42Z",
+  "url": "https://fairbid.neuroweather.space:86/",
+  "httpStatus": 200,
+  "lastModifiedUtc": "2026-12-29T20:33:36Z",
+  "tlsValidation": "normal certificate verification",
+  "scope": "Read-only HEAD request to the previously deployed demo; no redesigned deployment or new live functional test claimed."
+}

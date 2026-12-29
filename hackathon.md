@@ -13,7 +13,7 @@
 - **Auth:** short-lived invitation and scoped capability sessions (demo only, not verified identities)
 - **AI models:** none
 - **Started:** 2026-12-29T18:07:06Z
-- **Last updated:** 2026-12-29T20:37:51Z
+- **Last updated:** 2026-12-29T21:02:41Z
 
 ## Partner evidence
 
@@ -45,3 +45,11 @@
 - Deployed exact source commit `a30f21388cdcd06e468cd85676e5b4223421468e` to an authorized isolated self-hosted Convex backend and published the production frontend at https://fairbid.neuroweather.space:86/. Valid public HTTPS certificate and restricted WebSocket route; raw backend ports and administrative HTTP routes are not publicly exposed.
 - Chromium smoke test over the live public HTTPS origin: verified session, accepted synthetic bid, detected duplicate request, closed sandbox, simulated a lost settlement acknowledgement, ledger showed one simulated order and charge, mobile view had no horizontal overflow, zero page errors. See `evidence/public-smoke.json`. No DNS bypass of TLS validation, actual funds, asset transfer, or public Sentry dashboard delivery.
 - Remaining submission work: confirm self-hosted Convex acceptance and entrant eligibility, verify authorized Sentry cloud event delivery, prepare submission and demo narrative.
+
+
+### 2026-12-29 - cyberpunk redesign and integrity qualification (working tree)
+
+- Redesigned the real UI around an original pixel-art waterfront city at sunset, compact live bidding and a separate illustrated integrity lab; added live minimum following, recent bids, mobile navigation, explicit settlement state and session recovery (`src/main.tsx`, `src/style.css`, `public/art/`).
+- Reproduced an exhausted internal Convex retry budget on a hot burst participant. Isolated the rate-limit actor, bounded the idempotent retry loop and preserved exact bid/settlement arguments (`convex/lab.ts`); no backfilled or fabricated test outcomes.
+- Fresh isolated official Convex run passed 15/15 contract tests, 23/23 browser checks and all eight invariants at 100, 250, 500, and 1,000 bids. The 1,000-bid workload processed 1,060 logical operations in 38.880 s with 250 unverified rejects, 12 burst limits, 20 bid replays, one simulated order and 19 settlement replays. The 500-bid run recovered two additional retries. Real SDK sanitized envelope and npm audit (0 known advisories) verified locally (`evidence/`).
+- Prepared an evidence-based judge walkthrough and submission copy (`SUBMISSION.md`) and confirmed the previous public HTTPS URL responds HTTP 200. Redesign has not yet been deployed; public Sentry dashboard delivery, entrant eligibility and final submission remain pending.

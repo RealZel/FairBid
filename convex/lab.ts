@@ -13,22 +13,41 @@ export const run=action({args:{auction:v.id("auctions"),owner:v.string(),size:v.
     const actor=actors[i%actors.length];const slot=Math.floor(i/actors.length);
     return {auction:id,token:actor.token,amount:25000+100*(i+1),requestId:"bidreq_"+i+"_"+slot};
   });
+  // Convex already retries OCC conflicts internally. Under a hot document or a
+  // slower host that retry budget can be exhausted. Retry only operations
+  // whose server contracts are idempotent, always with the same arguments.
+  // Never retry sandbox creation/enrollment, which have different semantics.
+  let contentionRetries=0;
+  async function retryMutation(name:"bid"|"settle",args:Record<string,string|number>):Promise<any>{
+    for(let attempt=0;;attempt++){
+      try{return await ctx.runMutation(ref(name),args)}catch(error){
+        if(attempt>=4)throw error;
+        contentionRetries++;
+        // Bounded backoff and jitter spread competing requests; no outcome is fabricated.
+        await new Promise<void>(resolve=>setTimeout(resolve,30*(2**attempt)+Math.floor(Math.random()*60)));
+      }
+    }
+  }
   const results:any[]=[];
-  for(let i=0;i<operations.length;i+=25){results.push(...await Promise.all(operations.slice(i,i+25).map(op=>ctx.runMutation(ref("bid"),op))))}
-  const burstActor=actors.find(a=>!a.verified)!;
-  const burst=await Promise.all(Array.from({length:20},(_,i)=>ctx.runMutation(ref("bid"),{auction:id,token:burstActor.token,amount:25000,requestId:"burstreq_"+i})));
+  for(let i=0;i<operations.length;i+=25){results.push(...await Promise.all(operations.slice(i,i+25).map(op=>retryMutation("bid",op))))}
+  // Use the isolated lab host, which has not submitted a workload bid. This
+  // makes the burst test independent of a rollover in the 60-second window
+  // during a slow 1,000-bid run. Five concurrent requests per wave are still
+  // rapid and avoid artificially exhausting the database's internal OCC budget.
+  const burst:any[]=[];
+  for(let i=0;i<20;i+=5){burst.push(...await Promise.all(Array.from({length:5},(_,j)=>retryMutation("bid",{auction:id,token,amount:25000,requestId:"burstreq_"+(i+j)}))))}
   const rateLimited=burst.filter((r:any)=>r.status==="RATE_LIMIT").length;
   const replayOp=operations.find((_,i)=>results[i].status==="ACCEPTED");
   if(!replayOp)throw Error("No bid accepted in synthetic workload");
-  const replays=await Promise.all(Array.from({length:20},()=>ctx.runMutation(ref("bid"),replayOp)));
+  const replays=await Promise.all(Array.from({length:20},()=>retryMutation("bid",replayOp)));
   await ctx.runMutation(ref("close"),{auction:id,owner});
-  const settlements=await Promise.all(Array.from({length:20},()=>ctx.runMutation(ref("settle"),{auction:id,owner})));
+  const settlements=await Promise.all(Array.from({length:20},()=>retryMutation("settle",{auction:id,owner})));
   const snapshot:any=await ctx.runQuery(queryRef,{auction:id,owner});
   if(!snapshot)throw Error("Synthetic sandbox unavailable");
   const statuses:Record<string,number>={};for(const r of results)statuses[r.status]=(statuses[r.status]||0)+1;
   const expectedAmount=Math.max(...operations.filter((x,i)=>actors[i%actors.length].verified).map(x=>x.amount));
   const expectedUnverified=operations.filter((_,i)=>!actors[i%actors.length].verified).length;
-  const expectedRateLimited=12+operations.filter(op=>op.token===burstActor.token).length;
+  const expectedRateLimited=12;
   const settlementWrites=settlements.filter((r:any)=>r.status==="SETTLED").length;
   const settlementReplays=settlements.filter((r:any)=>r.status==="REPLAY").length;
   const replayCount=replays.filter((r:any)=>r.status==="REPLAY"&&r.original==="ACCEPTED").length;
@@ -38,10 +57,10 @@ export const run=action({args:{auction:v.id("auctions"),owner:v.string(),size:v.
     exactlyOneSettlement:settlementWrites===1&&settlementReplays===19&&new Set(settlements.map((x:any)=>x.orderId)).size===1,
     highestEligibleBid:snapshot.topBid===expectedAmount,
     identicalBidReplays:replayCount===20,
-    throttling:rateLimited===expectedRateLimited,
+    throttling:rateLimited===expectedRateLimited&&burst.filter(r=>r.status==="LOW_BID").length===8,
     unverifiedRejected:statuses.UNVERIFIED===expectedUnverified,
     validOutcomes:(statuses.ACCEPTED??0)+(statuses.LOW_BID??0)+(statuses.UNVERIFIED??0)===args.size,
     auditOrdered,
   };
-  return {size:args.size,attempts:args.size+60,statuses,rateLimited,accepted:statuses.ACCEPTED??0,replays:replayCount,settlementWrites,settlementReplays,orderCount:snapshot.orders.length,winner:snapshot.winner,winningAmount:snapshot.topBid,expectedAmount,elapsedMs:Date.now()-started,audit:snapshot.audit,checks,passed:Object.values(checks).every(Boolean)};
+  return {size:args.size,attempts:args.size+60,contentionRetries,statuses,rateLimited,accepted:statuses.ACCEPTED??0,replays:replayCount,settlementWrites,settlementReplays,orderCount:snapshot.orders.length,winner:snapshot.winner,winningAmount:snapshot.topBid,expectedAmount,elapsedMs:Date.now()-started,audit:snapshot.audit,checks,passed:Object.values(checks).every(Boolean)};
 }});

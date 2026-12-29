@@ -120,4 +120,25 @@ describe("Convex auction contracts",()=>{
  await t.run(async ctx=>{await ctx.db.patch(id,{labRuns:0});await ctx.db.insert("budgets",{key:"lab",windowStart:Date.now(),count:12})});
  await expect(t.action(lab,{auction:id,owner,size:100})).rejects.toThrow("capacity");expect(await t.run(async ctx=>(await ctx.db.get(id))!.labRuns)).toBe(0);
  });
+ it("keeps the first equal bid and accepts only a full-dollar increment",async()=>{const {t,id,owner,token}=await setup(false);
+  await t.mutation(m("verify"),{auction:id,token,answer:19});
+  await t.mutation(m("saveInvite"),{auction:id,owner,invite:"invite_tie_123"});
+  const guest=await t.mutation(m("join"),{auction:id,invite:"invite_tie_123",token:"guest_tie_123",challenge:11});
+  await t.mutation(m("verify"),{auction:id,token:guest.token,answer:18});
+  expect((await t.mutation(m("bid"),bidArgs(id,token,25000,"tie_host_123"))).status).toBe("ACCEPTED");
+  expect((await t.mutation(m("bid"),bidArgs(id,guest.token,25000,"tie_guest_123"))).status).toBe("LOW_BID");
+  expect((await t.mutation(m("bid"),bidArgs(id,guest.token,25099,"increment_small_123"))).status).toBe("LOW_BID");
+  expect((await t.query(q,{auction:id,owner})).winner).toBe("Host");
+  expect((await t.mutation(m("bid"),bidArgs(id,guest.token,25100,"increment_valid_123"))).status).toBe("ACCEPTED");
+  expect((await t.query(q,{auction:id,owner})).winner).toBe("Guest 2");
+ });
+ it("accepts and settles the exact maximum supported integer-cent amount",async()=>{const {t,id,owner,token}=await setup();
+  const max=100_000_000;
+  expect((await t.mutation(m("bid"),bidArgs(id,token,max,"max_bid_123"))).status).toBe("ACCEPTED");
+  expect((await t.mutation(m("bid"),bidArgs(id,token,max+100,"max_over_123"))).status).toBe("INVALID");
+  await t.mutation(m("close"),{auction:id,owner});
+  expect((await t.mutation(m("settle"),{auction:id,owner})).status).toBe("SETTLED");
+  const state=await t.query(q,{auction:id,owner});expect(state.orders[0].amount).toBe(max);expect(state.bidCount).toBe(1);
+ });
+
 });

@@ -17,7 +17,13 @@
     "ledger",
     "live lab",
     "mobile no horizontal overflow",
-    "ambiguous accepted bid retries exact key after reload"
+    "ambiguous accepted bid retries exact key after reload",
+    "pixel-art assets load",
+    "live mobile overflow at 320 and 390px",
+    "verified via Enter key",
+    "live minimum tracks guest bid",
+    "settlement status visible",
+    "mobile direct access to bidding panel"
   ],
   "pageErrors": [],
   "externalRequests": []
