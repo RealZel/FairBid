@@ -4,6 +4,8 @@
 
 **Built for the [Build Break hackathon](https://buildbreak.sh/) using Convex and Sentry.**
 
+**[Open the live FairBid sandbox](https://fairbid.neuroweather.space:86/).** The prototype is hosted over HTTPS with an official self-hosted Convex backend. All bids and payments are synthetic; no real funds or assets move. Sentry cloud delivery remains pending.
+
 This project is a Build Break prototype. It is not a real NFT marketplace, payment processor, identity verification service, bot-proof platform, decentralized ledger or production-ready auction.
 
 ![FairBid local auction interface](evidence/desktop-auction.png)
@@ -65,16 +67,20 @@ VITE_CONVEX_URL=http://127.0.0.1:3210 node tests/live.mjs
 ```
 The browser test uses npm-distributed Chromium and a local-only HTTP envelope receiver. A fallback local-only test script for an existing official Convex backend binary is in `scripts/local-e2e.sh`. It sets CI mode to disable the Convex CLI's vendor telemetry, explicitly blanks the backend Sentry DSN, disables its beacon and requires a loopback-only browser test including HTTP/WebSocket routing. Use `CONVEX_BINARY` and optional `FAIRBID_CONVEX_PORT`, `FAIRBID_SITE_PORT`, `FAIRBID_FRONTEND_PORT`, `FAIRBID_SENTRY_PORT` to select an isolated local instance. This audit changed demo schema and capability hashing; use a fresh development database (do not delete or migrate an existing database without review). Evidence files are actual generated test outputs in `evidence/`.
 
-## Deployment checklist (not yet done)
+## Deployment checklist
 
 - [ ] Obtain owner approval and verify Build Break eligibility, rules and submission deadline.
-- [ ] Prepare an authorized Convex cloud project, deploy this repo using its actual production settings and verify the query/mutation/action integration.
+- [x] Deploy the actual functions to an authorized self-hosted Convex instance; verify public WebSocket queries, actions and mutations. Contest acceptance of self-hosted Convex remains to be confirmed.
 - [ ] Create/configure authorized Sentry project and DSN; verify actual handled fault in Sentry dashboard; review PII/retention/config.
-- [ ] Host the production Vite build at an approved HTTPS frontend URL using the authorized Convex deployment URL.
+- [x] Host the production Vite build at the [approved HTTPS frontend URL](https://fairbid.neuroweather.space:86/) with a trusted certificate and a restricted WebSocket proxy.
 - [ ] Review public-demo operational protections (global limits, scheduled retention and host-authorized lab are implemented); add per-network/account protections and assess scheduled cleanup and service costs after authorized public deployment; complete accessibility and cross-browser/device acceptance.
 - [x] Publish [the approved public GitHub repository](https://github.com/RealZel/FairBid) after reviewing the source, evidence, and common secret patterns; no private environment files, private keys, or test databases are included.
-- [ ] Update `hackathon.md` from actual deployment and partner evidence, not estimates.
+- [x] Record public deployment and actual browser checks in `hackathon.md` and `evidence/public-smoke.json`; add external Sentry delivery evidence when available.
 - [ ] Record short demo video showing multi-client auction, stress lab, replay safety, and Sentry evidence; submit via official form only after approval.
+
+## Public deployment smoke test
+
+On December 29, 2026, an independent Chromium browser connected over valid HTTPS and the live Convex WebSocket, verified a synthetic session, submitted and replayed a bid, closed the auction and triggered a lost-acknowledgement settlement. The audit ledger showed one simulated order and charge. The 390 px mobile view had no horizontal overflow and no page errors occurred. The public edge rejected direct administrative HTTP routes and did not expose raw Convex ports. During DNS propagation, the browser used the verified public address with the actual hostname and normal TLS verification. This is a focused smoke test, not a production availability or security guarantee. See `evidence/public-smoke.json`.
 
 ## Limitations
 

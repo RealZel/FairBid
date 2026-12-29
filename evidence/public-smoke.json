@@ -1,0 +1,27 @@
+{
+  "tested_at_utc": "2026-12-29T20:37:51Z",
+  "commit": "a30f21388cdcd06e468cd85676e5b4223421468e",
+  "public_url": "https://fairbid.neuroweather.space:86/",
+  "backend": "official self-hosted Convex",
+  "public_https_status": 200,
+  "tls_certificate_verification": 0,
+  "websocket_path": "/api/1.52.0/sync",
+  "restricted_http_routes": {
+    "/api/action": 404,
+    "/api/1.52.0/sync without upgrade": 426,
+    "/metrics": 404,
+    "/version": 404
+  },
+  "browser": {
+    "verified": true,
+    "bid": "accepted",
+    "replay": "detected",
+    "closed": true,
+    "lostAck": true,
+    "oneOrder": true,
+    "mobileNoOverflow": true,
+    "errors": 0
+  },
+  "method": "Chromium with public hostname pinned to verified public address during DNS propagation; normal TLS verification; synthetic sandbox only",
+  "sentry_cloud_delivery_verified": false
+}

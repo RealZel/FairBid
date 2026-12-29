@@ -3,17 +3,17 @@
 - **Project:** FairBid
 - **Event:** Build Break
 - **What it does:** FairBid is a synthetic auction app with live bidding, bounded abuse controls, atomic winner selection, auditable state transitions and idempotent simulated settlement.
-- **Live app:** not deployed
+- **Live app:** https://fairbid.neuroweather.space:86/
 - **Repo:** https://github.com/RealZel/FairBid
-- **Frontend:** not deployed
-- **Convex deployment:** not deployed
+- **Frontend:** Production Vite build served over trusted HTTPS
+- **Convex deployment:** Official self-hosted Convex backend; public restricted WebSocket at the live app origin (contest acceptance pending confirmation)
 - **Components:** none
 - **Partner stack:** convex, sentry
 - **Convex features:** schema, indexes, queries, mutations, actions, realtime queries, scheduled mutations
-- **Auth:** none
+- **Auth:** short-lived invitation and scoped capability sessions (demo only, not verified identities)
 - **AI models:** none
 - **Started:** 2026-12-29T18:07:06Z
-- **Last updated:** 2026-12-29T19:50:32Z
+- **Last updated:** 2026-12-29T20:37:51Z
 
 ## Partner evidence
 
@@ -27,15 +27,21 @@
 - Implemented a new React/TypeScript interface for a rare-item auction sandbox, invitation-based participants, synthetic integrity lab, and server-ordered audit ledger.
 - Local official Convex self-hosted binary deployed the actual functions. Seven Convex contract tests passed; the frontend TypeScript and production Vite bundle compiled. See `tests/auction.test.ts`.
 - Payment is simulated; no NFTs/assets, exchange, or actual funds move. Anti-bot controls are limited demo defenses, not bot-proof identity verification.
-- No public live app or real cloud deployment is currently configured. Sentry partner delivery is pending an authorized project/DSN.
+- At this local development stage, no public live app was configured. Sentry partner delivery is pending an authorized project/DSN.
 - Full synthetic stress qualification: 100, 250, 500 and 1,000 bids against the actual local Convex service. The 1,000-bid run processed 1060 total operations in 10.031s: 250 unverified rejects, 17 burst requests rate-limited, 20 replayed bids, one winning simulated order and 19 safe settlement replays. Every run matched the highest expected eligible amount. Batches max 25 concurrency, not 1,000 simultaneous users. (`evidence/local-stress.json`).
 - Actual Chromium browser E2E passed desktop and mobile, including independent guest invitation, realtime owner update, access restriction, exact bid replay, settlement lost-ack recovery and audit ledger, with no page errors (`evidence/browser-summary.json`).
 - Configured Sentry SDK event went to the local HTTP test collector and verified no user/request/context/breadcrumb details or invitation secret; SDK IP inference is disabled. This proves SDK transport and payload sanitation locally, not the public Sentry dashboard (`evidence/sentry-local-envelope.json`).
 
-- Prepared the official public GitHub repository for Build Break; the initial code and local test evidence are published here, without secrets or private data. External cloud deployment is still pending.
+- Prepared the official public GitHub repository for Build Break; the initial code and local test evidence are published here, without secrets or private data. External deployment was still pending at this stage.
 
 ### 2026-12-29 - working tree
 
 - Audited the published baseline `37a58906012f4e34d9627228d79978edebfd9a59`. Fixed reusable invitations, raw stored capabilities, expiry state and cleanup, owner-level lab quota, client refresh/pending-request handling, strict cent parsing, error messaging, and test result verification. Convex features used: indexed queries, atomic mutations, actions, scheduled mutations (`convex/schema.ts`, `convex/auction.ts`, `convex/lab.ts`, `src/main.tsx`).
 - Re-ran on a fresh official local Convex backend and configured production Vite build: 13/13 contract tests passed, 17/17 browser checks passed, no page errors or external browser requests. All four synthetic workloads satisfied all 8 explicit invariants; 1,060 operations took 11.453s for 1,000 bids. Actual results: one order, one settlement write, 19 safe settlement replays, 20 exact bid replays, 250 unverified rejects and 17 burst-limited requests. Max concurrent batch 25; no real payment or NFT movement. (`evidence/local-stress.json`, `evidence/browser-summary.json`, `tests/auction.test.ts`, `tests/live.mjs`).
 - The real Sentry SDK emitted sanitized payload to the loopback test receiver with IP inference disabled. Disabled CLI vendor telemetry and blocked non-loopback HTTP/WebSocket requests in this local test. No public Sentry dashboard delivery or cloud deployment verified. npm audit on exact lockfile reported zero known vulnerabilities at the scan time (`evidence/sentry-local-envelope.json`, `evidence/dependency-audit.json`, `evidence/audit-report.md`).
+
+### 2026-12-29 — public self-hosted deployment
+
+- Deployed exact source commit `a30f21388cdcd06e468cd85676e5b4223421468e` to an authorized isolated self-hosted Convex backend and published the production frontend at https://fairbid.neuroweather.space:86/. Valid public HTTPS certificate and restricted WebSocket route; raw backend ports and administrative HTTP routes are not publicly exposed.
+- Chromium smoke test over the live public HTTPS origin: verified session, accepted synthetic bid, detected duplicate request, closed sandbox, simulated a lost settlement acknowledgement, ledger showed one simulated order and charge, mobile view had no horizontal overflow, zero page errors. See `evidence/public-smoke.json`. No DNS bypass of TLS validation, actual funds, asset transfer, or public Sentry dashboard delivery.
+- Remaining submission work: confirm self-hosted Convex acceptance and entrant eligibility, verify authorized Sentry cloud event delivery, prepare submission and demo narrative.
