@@ -13,12 +13,12 @@
 - **Auth:** short-lived invitation and scoped capability sessions (demo only, not verified identities)
 - **AI models:** none
 - **Started:** 2026-12-29T18:07:06Z
-- **Last updated:** 2026-12-29T21:11:46Z
+- **Last updated:** 2026-12-29T21:23:40Z
 
 ## Partner evidence
 
 - **Convex:** Transactional auction schema, indexed bid/request/order checks, restricted mutations, real-time query and synthetic load action (`convex/schema.ts`, `convex/auction.ts`, `convex/lab.ts`, `src/main.tsx`).
-- **Sentry:** Real React SDK integrated to capture a handled simulated lost-settlement-acknowledgement exception and redact event fields; no public dashboard verified (`src/main.tsx`, `package.json`, `tests/live.mjs`, `evidence/sentry-local-envelope.json`).
+- **Sentry:** Real React SDK integrated to capture a handled simulated lost-settlement-acknowledgement exception and redact event fields; live public event verified as FAIRBID-1 through authenticated Sentry issue and exact event ID lookup (`src/main.tsx`, `evidence/sentry-cloud-verification.json`).
 
 ## Log
 
@@ -58,4 +58,10 @@
 
 - Deployed exact source commit `003d9810853a1ba706a698307593ae4b85c326b1`: reran 15/15 contract tests, compiled production Vite bundle, typechecked and pushed updated Convex functions.
 - Independent Chromium verified both original art assets, 320/390 px layouts without overflow, host verification and persistence, bid validation and replay, one-use invitation, guest realtime bid and owner price update, guest close restriction, and one simulated order after lost acknowledgement. Public 100-bid lab completed 160 logical operations in 8.81 seconds, all eight invariants passed, zero browser page errors and external requests. See `evidence/public-redesign-smoke.json`.
-- Sentry SDK remains disabled in the public build until the authorized DSN is configured; actual dashboard delivery, contest acceptance of self-hosted Convex, entrant eligibility and submission are not yet confirmed.
+- At this deployment stage the Sentry SDK was disabled pending authorized project setup; contest acceptance of self-hosted Convex, entrant eligibility and submission were not yet confirmed.
+
+### 2026-12-29 — verified Sentry cloud integration
+
+- Account owner authorized an error-only React project through the official Sentry handoff and approved deployment. Added exact nonidentifying environment and source release metadata to the restricted event, with client reports disabled. Reran 15/15 contract tests and production build.
+- Published source revision `21cfd02dd86f8ffd06620a01412d45467e1f1b16` with authorized public DSN and exact ingestion origin in CSP. Actual Chromium browser triggered a single handled lost-ack fault, received HTTP 200, and authenticated Sentry CLI found issue FAIRBID-1 and exact matching event ID, one occurrence. Confirmed one simulated order, no user/request/breadcrumb/context/stacktrace, IP inference disabled, zero unexpected external requests and page errors. See `evidence/sentry-cloud-verification.json`.
+- No real assets or payments; no tracing, logging, session replay or source-map upload. Public demo uses Convex and Sentry with actual measured evidence; entrant eligibility, self-hosted Convex contest acceptance and final submission remain unresolved.

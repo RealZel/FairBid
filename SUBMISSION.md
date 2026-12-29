@@ -12,7 +12,7 @@
 
 **Live demo:** https://fairbid.neuroweather.space:86/ (redesigned frontend and updated lab action deployed and publicly smoke-tested)
 
-**Partners:** Convex, Sentry (SDK integrated; authorized cloud event delivery pending)
+**Partners:** Convex, Sentry (live SDK event and exact issue confirmed)
 
 **Gallery image:** `public/art/aurora-city.png` or `evidence/desktop-live-bidding.png` from the deployed redesign.
 
@@ -20,7 +20,7 @@
 
 - **0:00–0:15 — Hook.** Show the cyberpunk waterfront collectible. "When thousands of people want the same item, can you trust the winning bid?"
 - **0:15–0:40 — Real-time proof.** Verify a sandbox participant. Place a bid, invite a separate browser, place a higher bid there, and show the host's live price changing.
-- **0:40–1:05 — Retry safety.** Expand Demo controls, replay the last request, close the auction and enable the lost-ack fault. Settle, then show that the ledger records exactly one simulated order and charge. If an authorized Sentry dashboard is configured, show the matching sanitized error; otherwise explicitly say cloud delivery is not configured.
+- **0:40–1:05 — Retry safety.** Expand Demo controls, replay the last request, close the auction and enable the lost-ack fault. Settle, then show that the ledger records exactly one simulated order and charge. Show the matching sanitized Sentry issue FAIRBID-1 and the one-order audit. The authorized account owner can present the dashboard; the public evidence file contains the verified event fields without private dashboard access.
 - **1:05–2:10 — Integrity under pressure.** Run the 1,000-bid lab and show the eight measured checks. Describe the bounded batches of up to 25 concurrent calls accurately; this is not 1,000 simultaneous users.
 - **2:10–2:30 — Result.** Show the audit ledger and explain the next steps: real identity, risk controls, payment integration and reconciliation. "Fair by design — and checkable by anyone."
 
@@ -33,7 +33,7 @@ Based on the official [Build Break rules and FAQ](https://buildbreak.sh/) checke
 | New app started on/after Dec 14, 2026 | Ready: first meaningful repository commit dated Dec 29, 2026. |
 | Public GitHub repo | Public repository includes the deployed redesign. |
 | Live URL | Redesigned revision `003d981` deployed over verified HTTPS; public two-browser smoke test and 100-bid lab passed. |
-| Uses Convex + at least one partner | Source evidence: `convex/`, `src/main.tsx`, `package.json`; Sentry SDK verified locally with sanitized HTTP envelope. Cloud Sentry dashboard and contest acceptance of self-hosted Convex remain to be confirmed. |
+| Uses Convex + at least one partner | Source evidence: `convex/`, `src/main.tsx`, `package.json`; live public Sentry event matched its authenticated issue and event lookup (see `evidence/sentry-cloud-verification.json`). Contest acceptance of self-hosted Convex remains to be confirmed. |
 | Accurate build log | `hackathon.md` and test evidence in `evidence/`. |
 | Entrant eligibility | Confirm with entrant: 18+, disallowed locations and conflict-of-interest exclusions, solo or team of two max, one entry per person/team per week. Do not bypass eligibility. |
 | Submission form | Sign in as eligible entrant, upload live URL and public repo; gallery image and demo video link optional. |
@@ -44,5 +44,5 @@ Week 3 closes Sunday Jan 3, 2027 at 11:59 PM PT (Monday Jan 4, 10:59 AM Moscow t
 
 - Recheck the public URL and matching GitHub source revision on desktop, mobile, and a separate guest browser.
 - Test invitation, verification, live bids, replay, settlement, ledger, lab, and reload; capture the actual resulting evidence.
-- Configure the authorized Sentry project using only the public browser DSN; permit its exact ingestion origin in the production CSP and verify receipt of the actual sanitized `lost_ack` event.
+- Completed: configured the authorized Sentry project using only the public browser DSN; permitted its exact ingestion origin in the production CSP and verified receipt of the actual sanitized `lost_ack` event.
 - Confirm entrant eligibility and contest acceptance of self-hosted Convex with the organizer if necessary. Submit only as the eligible entrant, without inventing account details or misrepresenting test results.

@@ -6,7 +6,7 @@ FairBid makes auction integrity visible. It is an interactive, real-time sandbox
 
 [**Open the public FairBid demo**](https://fairbid.neuroweather.space:86/) · [Build log](hackathon.md) · [Judge walkthrough](SUBMISSION.md)
 
-> The redesigned frontend and updated lab action (`003d981`) are now deployed and have passed a live public smoke test. The app is a simulation: no money or assets move. Sentry cloud delivery is not yet configured.
+> The redesigned frontend and updated lab action (`003d981`) are now deployed and have passed a live public smoke test. The app is a simulation: no money or assets move. Sentry cloud delivery is configured and independently verified on the live app.
 
 ![FairBid live bidding interface — The Aurora Edition](evidence/desktop-live-bidding.png)
 
@@ -53,11 +53,11 @@ Open the URL Vite prints. The dashboard has three sections:
 
 The local lab submits batches of up to 25 concurrent calls, followed by 20 burst calls in waves of five from a dedicated rate-limit actor, 20 duplicate-bid replays and 20 concurrent settlement calls. Bounded retries reuse identical arguments for idempotent bid and settlement calls if the database retry budget is exhausted. Logical operation counts exclude these extra retries, which are reported separately. The number of accepted bids may vary because concurrent arrival is intentionally not ordered; the expected final winning amount and unique settlement are deterministic for the supplied synthetic workload. The lab tests our own sandbox only.
 
-## Sentry integration (optional)
+## Sentry integration
 
 Set `VITE_SENTRY_DSN` to an authorized Sentry browser DSN in `.env.local`; restart or rebuild the frontend. Never place a Sentry auth token in a browser environment variable. The **Simulate lost settlement acknowledgement** option in Demo controls after closing the sandbox creates one simulated order, deliberately throws a handled synthetic lost-ack error, captures the sanitized fault via the real Sentry SDK, then retries the same settlement. The retry must not create another order. No user identification, participant or owner token, invitation link, request payload, breadcrumb, or stack is sent by the configured event filter.
 
-With no DSN, telemetry is disabled. Local evidence of SDK transport is not proof of delivery to a real Sentry project; after authorized deployment, verify the event in the actual Sentry dashboard. If the production CSP is enabled, add only the exact authorized Sentry ingestion origin to `connect-src`; do not remove CSP or allow arbitrary origins.
+With no DSN, telemetry is disabled. The live deployment uses an authorized React project and permits only its exact Sentry ingestion origin in the production CSP. On December 29, 2026, the public browser triggered the handled lost acknowledgement, received HTTP 200 from Sentry, and the authenticated Sentry CLI confirmed the exact matching event and issue **FAIRBID-1** (one occurrence). The application ledger confirmed exactly one simulated order. The event includes nonidentifying production environment and source release metadata; it contains no user, request, breadcrumbs, context, stack trace or private session values, with SDK IP inference disabled. Tracing, logs, replay, and source-map upload are intentionally not enabled. See `evidence/sentry-cloud-verification.json`. Do not remove CSP or allow arbitrary origins.
 
 ## Transaction model and controls
 
@@ -92,17 +92,17 @@ The browser test uses npm-distributed Chromium and a local-only HTTP envelope re
 
 - [ ] Obtain owner approval and verify Build Break eligibility, rules and submission deadline.
 - [x] Deploy the actual functions to an authorized self-hosted Convex instance; verify public WebSocket queries, actions and mutations. Contest acceptance of self-hosted Convex remains to be confirmed.
-- [ ] Create/configure authorized Sentry project and DSN; verify actual handled fault in Sentry dashboard; review PII/retention/config.
+- [x] Configure the authorized React Sentry project and verify the actual handled public fault through an authenticated issue and event lookup; keep privacy-restricted error reporting. Review retention before any production use beyond the demo.
 - [x] Host the redesigned production Vite build at the [approved HTTPS frontend URL](https://fairbid.neuroweather.space:86/) with a trusted certificate and a restricted WebSocket proxy.
 - [ ] Review public-demo operational protections (global limits, scheduled retention and host-authorized lab are implemented); add per-network/account protections and assess scheduled cleanup and service costs after authorized public deployment; complete accessibility and cross-browser/device acceptance.
 - [x] Publish [the approved public GitHub repository](https://github.com/RealZel/FairBid) after reviewing the source, evidence, and common secret patterns; no private environment files, private keys, or test databases are included.
-- [x] Record public deployment and actual browser checks in `hackathon.md` and `evidence/public-smoke.json`; add external Sentry delivery evidence when available.
+- [x] Record public deployment and actual browser checks in `hackathon.md` and `evidence/public-smoke.json`; external Sentry delivery evidence is in `evidence/sentry-cloud-verification.json`.
 - [ ] Deploy the redesigned frontend and updated lab action to the authorized public instance, then re-run public smoke checks. No schema migration is required.
 - [ ] Record short demo video showing multi-client auction, stress lab, replay safety, and Sentry evidence; submit via official form only after approval.
 
 ## Public deployment smoke test
 
-The redesigned production build and updated backend action were deployed at source revision `003d9810853a1ba706a698307593ae4b85c326b1`. Independent public Chromium checks confirmed both pixel-art assets, 320/390 px layouts, verification and reload, bid validation and replay, single-use invitation, independent guest bidding and realtime price update, guest authorization restriction, and exactly one simulated order after a lost acknowledgement. The public 100-bid lab processed 160 synthetic logical operations in 8.81 seconds and passed all eight invariants, with zero browser page errors or external browser requests. TLS was verified normally. The larger local stress workloads remain separate evidence; no public 1,000-bid load or Sentry cloud event is claimed.
+The redesigned production build and updated backend action were deployed at source revision `003d9810853a1ba706a698307593ae4b85c326b1`. Independent public Chromium checks confirmed both pixel-art assets, 320/390 px layouts, verification and reload, bid validation and replay, single-use invitation, independent guest bidding and realtime price update, guest authorization restriction, and exactly one simulated order after a lost acknowledgement. The public 100-bid lab processed 160 synthetic logical operations in 8.81 seconds and passed all eight invariants, with zero browser page errors or external browser requests. TLS was verified normally. The larger local stress workloads remain separate evidence; no public 1,000-bid load is claimed. Separate cloud Sentry verification is recorded above.
 
 
 For the prior source commit `a30f213`, on December 29, 2026, an independent Chromium browser connected over valid HTTPS and the live Convex WebSocket, verified a synthetic session, submitted and replayed a bid, closed the auction and triggered a lost-acknowledgement settlement. The audit ledger showed one simulated order and charge. The 390 px mobile view had no horizontal overflow and no page errors occurred. The public edge rejected direct administrative HTTP routes and did not expose raw Convex ports. During DNS propagation, the browser used the verified public address with the actual hostname and normal TLS verification. This is a focused smoke test, not a production availability or security guarantee. See `evidence/public-smoke.json`.
