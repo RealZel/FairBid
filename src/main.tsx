@@ -6,9 +6,11 @@ import * as Sentry from "@sentry/react";
 import {Activity,ArrowRight,ArrowUpRight,Check,ChevronRight,Clock,Database,Fingerprint,Gavel,LockKeyhole,Play,RefreshCw,ShieldCheck,Terminal,TriangleAlert,X,Copy} from "lucide-react";
 import "./style.css";
 const dsn=import.meta.env.VITE_SENTRY_DSN;
-if(dsn) Sentry.init({dsn,defaultIntegrations:false,dataCollection:{userInfo:false,cookies:false,httpHeaders:false,httpBodies:[],urlQueryParams:false,stackFrameVariables:false,frameContextLines:0},tracesSampleRate:0,beforeSend(event){
+const sentryRelease=/^[0-9a-f]{40}$/.test(import.meta.env.VITE_FAIRBID_RELEASE||"")?"fairbid@"+import.meta.env.VITE_FAIRBID_RELEASE:undefined;
+const sentryEnvironment=import.meta.env.PROD?"production":"development";
+if(dsn) Sentry.init({dsn,release:sentryRelease,environment:sentryEnvironment,sendClientReports:false,defaultIntegrations:false,dataCollection:{userInfo:false,cookies:false,httpHeaders:false,httpBodies:[],urlQueryParams:false,stackFrameVariables:false,frameContextLines:0},tracesSampleRate:0,beforeSend(event){
   // Send only a sanitized error type and explicitly allowed non-identifying tags.
-  return {type:event.type,event_id:event.event_id,timestamp:event.timestamp,platform:"javascript",level:event.level,exception:{values:[{type:"FairBidHandledFault",value:event.tags?.scenario==="lost_ack"?"Simulated settlement acknowledgement lost":"An unexpected sanitized client error"}]},tags:{scenario:event.tags?.scenario==="lost_ack"?"lost_ack":"client_error"}};
+  return {type:event.type,event_id:event.event_id,timestamp:event.timestamp,platform:"javascript",level:event.level,environment:sentryEnvironment,release:sentryRelease,exception:{values:[{type:"FairBidHandledFault",value:event.tags?.scenario==="lost_ack"?"Simulated settlement acknowledgement lost":"An unexpected sanitized client error"}]},tags:{scenario:event.tags?.scenario==="lost_ack"?"lost_ack":"client_error"}};
 }});
 const action=(x:string)=>makeFunctionReference<"action">(x);
 const mut=(x:string)=>makeFunctionReference<"mutation">(x);
