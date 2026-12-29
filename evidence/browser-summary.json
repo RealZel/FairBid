@@ -3,16 +3,22 @@
   "checks": [
     "load real Convex sandbox",
     "verification",
+    "verification survives reload",
+    "strict decimal validation",
     "bid",
     "duplicate request",
     "independent guest joined and updated owner in realtime",
     "guest cannot close auction",
+    "invitation is one use and URL fragment cleared",
+    "guest and owner sessions survive reload",
     "local Sentry SDK envelope sanitized",
     "close",
     "lost acknowledgement and retry",
     "ledger",
     "live lab",
-    "mobile no horizontal overflow"
+    "mobile no horizontal overflow",
+    "ambiguous accepted bid retries exact key after reload"
   ],
-  "pageErrors": []
+  "pageErrors": [],
+  "externalRequests": []
 }

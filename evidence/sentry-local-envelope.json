@@ -1,8 +1,8 @@
 {
   "note": "Actual Sentry SDK envelope captured by local HTTP test sink; no external Sentry delivery or dashboard verified.",
   "event": {
-    "event_id": "ccc125526c9e464d9cea7dad6d3884ae",
-    "timestamp": 1798568229.107,
+    "event_id": "0f51f67bfaf544a9857d27529c6ab06f",
+    "timestamp": 1798573829.239,
     "platform": "javascript",
     "level": "error",
     "exception": {

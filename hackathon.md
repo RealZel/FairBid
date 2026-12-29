@@ -9,11 +9,11 @@
 - **Convex deployment:** not deployed
 - **Components:** none
 - **Partner stack:** convex, sentry
-- **Convex features:** schema, indexes, queries, mutations, actions, realtime queries
+- **Convex features:** schema, indexes, queries, mutations, actions, realtime queries, scheduled mutations
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-29T18:07:06Z
-- **Last updated:** 2026-12-29T19:41:34+00:00
+- **Last updated:** 2026-12-29T19:50:32Z
 
 ## Partner evidence
 
@@ -33,3 +33,9 @@
 - Configured Sentry SDK event went to the local HTTP test collector and verified no user/request/context/breadcrumb details or invitation secret; SDK IP inference is disabled. This proves SDK transport and payload sanitation locally, not the public Sentry dashboard (`evidence/sentry-local-envelope.json`).
 
 - Prepared the official public GitHub repository for Build Break; the initial code and local test evidence are published here, without secrets or private data. External cloud deployment is still pending.
+
+### 2026-12-29 - working tree
+
+- Audited the published baseline `37a58906012f4e34d9627228d79978edebfd9a59`. Fixed reusable invitations, raw stored capabilities, expiry state and cleanup, owner-level lab quota, client refresh/pending-request handling, strict cent parsing, error messaging, and test result verification. Convex features used: indexed queries, atomic mutations, actions, scheduled mutations (`convex/schema.ts`, `convex/auction.ts`, `convex/lab.ts`, `src/main.tsx`).
+- Re-ran on a fresh official local Convex backend and configured production Vite build: 13/13 contract tests passed, 17/17 browser checks passed, no page errors or external browser requests. All four synthetic workloads satisfied all 8 explicit invariants; 1,060 operations took 11.453s for 1,000 bids. Actual results: one order, one settlement write, 19 safe settlement replays, 20 exact bid replays, 250 unverified rejects and 17 burst-limited requests. Max concurrent batch 25; no real payment or NFT movement. (`evidence/local-stress.json`, `evidence/browser-summary.json`, `tests/auction.test.ts`, `tests/live.mjs`).
+- The real Sentry SDK emitted sanitized payload to the loopback test receiver with IP inference disabled. Disabled CLI vendor telemetry and blocked non-loopback HTTP/WebSocket requests in this local test. No public Sentry dashboard delivery or cloud deployment verified. npm audit on exact lockfile reported zero known vulnerabilities at the scan time (`evidence/sentry-local-envelope.json`, `evidence/dependency-audit.json`, `evidence/audit-report.md`).
