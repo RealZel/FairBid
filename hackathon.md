@@ -13,7 +13,7 @@
 - **Auth:** short-lived invitation and scoped capability sessions (demo only, not verified identities)
 - **AI models:** none
 - **Started:** 2026-12-29T18:07:06Z
-- **Last updated:** 2026-12-29T21:02:41Z
+- **Last updated:** 2026-12-29T21:11:46Z
 
 ## Partner evidence
 
@@ -52,4 +52,10 @@
 - Redesigned the real UI around an original pixel-art waterfront city at sunset, compact live bidding and a separate illustrated integrity lab; added live minimum following, recent bids, mobile navigation, explicit settlement state and session recovery (`src/main.tsx`, `src/style.css`, `public/art/`).
 - Reproduced an exhausted internal Convex retry budget on a hot burst participant. Isolated the rate-limit actor, bounded the idempotent retry loop and preserved exact bid/settlement arguments (`convex/lab.ts`); no backfilled or fabricated test outcomes.
 - Fresh isolated official Convex run passed 15/15 contract tests, 23/23 browser checks and all eight invariants at 100, 250, 500, and 1,000 bids. The 1,000-bid workload processed 1,060 logical operations in 38.880 s with 250 unverified rejects, 12 burst limits, 20 bid replays, one simulated order and 19 settlement replays. The 500-bid run recovered two additional retries. Real SDK sanitized envelope and npm audit (0 known advisories) verified locally (`evidence/`).
-- Prepared an evidence-based judge walkthrough and submission copy (`SUBMISSION.md`) and confirmed the previous public HTTPS URL responds HTTP 200. Redesign has not yet been deployed; public Sentry dashboard delivery, entrant eligibility and final submission remain pending.
+- Prepared an evidence-based judge walkthrough and submission copy (`SUBMISSION.md`) and confirmed the previous public HTTPS URL responds HTTP 200. At this local test stage the redesign awaited public deployment; Sentry dashboard delivery, entrant eligibility and final submission remain pending.
+
+### 2026-12-29 — public deployment of cyberpunk redesign
+
+- Deployed exact source commit `003d9810853a1ba706a698307593ae4b85c326b1`: reran 15/15 contract tests, compiled production Vite bundle, typechecked and pushed updated Convex functions.
+- Independent Chromium verified both original art assets, 320/390 px layouts without overflow, host verification and persistence, bid validation and replay, one-use invitation, guest realtime bid and owner price update, guest close restriction, and one simulated order after lost acknowledgement. Public 100-bid lab completed 160 logical operations in 8.81 seconds, all eight invariants passed, zero browser page errors and external requests. See `evidence/public-redesign-smoke.json`.
+- Sentry SDK remains disabled in the public build until the authorized DSN is configured; actual dashboard delivery, contest acceptance of self-hosted Convex, entrant eligibility and submission are not yet confirmed.

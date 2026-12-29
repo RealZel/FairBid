@@ -10,11 +10,11 @@
 
 **Public repository:** https://github.com/RealZel/FairBid
 
-**Live demo:** https://fairbid.neuroweather.space:86/ (previously smoke-tested; redeploy the redesigned frontend and updated lab action before submission)
+**Live demo:** https://fairbid.neuroweather.space:86/ (redesigned frontend and updated lab action deployed and publicly smoke-tested)
 
 **Partners:** Convex, Sentry (SDK integrated; authorized cloud event delivery pending)
 
-**Gallery image:** `public/art/aurora-city.png` or `evidence/desktop-live-bidding.png` after uploading the new frontend.
+**Gallery image:** `public/art/aurora-city.png` or `evidence/desktop-live-bidding.png` from the deployed redesign.
 
 ## Demo video storyboard (2 minutes 30 seconds; optional)
 
@@ -31,8 +31,8 @@ Based on the official [Build Break rules and FAQ](https://buildbreak.sh/) checke
 | Requirement | Status / evidence |
 |---|---|
 | New app started on/after Dec 14, 2026 | Ready: first meaningful repository commit dated Dec 29, 2026. |
-| Public GitHub repo | Existing remote is public; latest redesign must be pushed. |
-| Live URL | Prior commit deployed over HTTPS; public deployment of redesign and smoke test pending. |
+| Public GitHub repo | Public repository includes the deployed redesign. |
+| Live URL | Redesigned revision `003d981` deployed over verified HTTPS; public two-browser smoke test and 100-bid lab passed. |
 | Uses Convex + at least one partner | Source evidence: `convex/`, `src/main.tsx`, `package.json`; Sentry SDK verified locally with sanitized HTTP envelope. Cloud Sentry dashboard and contest acceptance of self-hosted Convex remain to be confirmed. |
 | Accurate build log | `hackathon.md` and test evidence in `evidence/`. |
 | Entrant eligibility | Confirm with entrant: 18+, disallowed locations and conflict-of-interest exclusions, solo or team of two max, one entry per person/team per week. Do not bypass eligibility. |
