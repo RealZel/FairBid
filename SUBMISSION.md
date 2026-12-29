@@ -32,7 +32,7 @@ Based on the official [Build Break rules and FAQ](https://buildbreak.sh/) rechec
 |---|---|
 | New app started on/after Dec 14, 2026 | Ready: first meaningful repository commit dated Dec 29, 2026. |
 | Public GitHub repo | Public repository includes the redesigned frontend and independent reconciliation implementation; see Git history for exact releases. |
-| Live URL | Cyberpunk revision `003d981` deployed over verified HTTPS; public two-browser smoke test and 100-bid lab passed. New reconciliation release pending (see DEPLOYMENT.md). |
+| Live URL | Reconciliation revision `e57de8b` deployed over verified HTTPS; six file hashes, public two-browser smoke test, ten-check 100-bid lab, downloadable report and live Sentry event verified. |
 | Uses Convex + at least one partner | Source evidence: `convex/`, `src/main.tsx`, `package.json`; Real public Sentry event matched its authenticated issue and event lookup (see `evidence/sentry-cloud-verification.json`). Contest acceptance of self-hosted Convex remains to be confirmed. |
 | Accurate build log | `hackathon.md` and test evidence in `evidence/`. |
 | Entrant eligibility | Confirm with entrant: 18+, disallowed locations (the FAQ explicitly includes Russia and Quebec) and conflict-of-interest exclusions, solo or team of two max, one entry per person/team per week. Do not bypass eligibility. |

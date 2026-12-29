@@ -1,0 +1,44 @@
+{
+  "verifiedAtUtc": "2026-12-29T21:39:10Z",
+  "publicUrl": "https://fairbid.neuroweather.space:86/",
+  "sourceRevision": "e57de8b4251400c3587e609e2482bafaf7e11786",
+  "sourceTree": "b6284fe6f6a954b8c2aab42dcf6515469bcbb0be",
+  "staticFilesVerified": 6,
+  "trustedLocalManifestMatched": true,
+  "rootIndexHashMatched": true,
+  "tlsVerified": true,
+  "cacheRevalidation": true,
+  "contractTestsPassed": 16,
+  "backendTypecheckAndDeploy": true,
+  "publicBrowser": {
+    "desktopAnd320390MobileNoOverflow": true,
+    "hostVerifiedBidReplayAndOneSimulatedOrder": true,
+    "singleUseInvite": true,
+    "guestBidRealtimePriceAndAuthorization": true,
+    "lab": {
+      "artworkRendered": true,
+      "reportDownloaded": true,
+      "checks": 10,
+      "attempts": 160,
+      "elapsedMs": 7669,
+      "counts": {
+        "auditRows": 17,
+        "bidRows": 14,
+        "orderRows": 1,
+        "participantRows": 101,
+        "requestRows": 108
+      },
+      "browserErrors": 0,
+      "failedRequests": []
+    }
+  },
+  "sentry": {
+    "httpStatus": 200,
+    "eventId": "3a6bb65f8f4041e7b487b54dde7633cb",
+    "issueShortId": "FAIRBID-1",
+    "receivedUtc": "2026-12-29T21:37:39.012943Z",
+    "exactReleaseVerified": true,
+    "sanitized": true
+  },
+  "note": "Public test used the verified public address with normal hostname/TLS verification. One 100-bid live lab, not a 1000-bid public load. A preliminary lazy image decode check ran before load; actual browser image HTTP 200 and 1536x1024 decode subsequently verified. No actual payments, credentials, or personal data."
+}

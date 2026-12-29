@@ -13,7 +13,7 @@
 - **Auth:** short-lived invitation and scoped capability sessions (demo only, not verified identities)
 - **AI models:** none
 - **Started:** 2026-12-29T18:07:06Z
-- **Last updated:** 2026-12-29T21:25:16Z
+- **Last updated:** 2026-12-29T21:39:10Z
 
 ## Partner evidence
 
@@ -72,4 +72,10 @@
 - Added an independent bounded internal Convex query that reconciles all stored lab bids, requests, participants, audit entries, and the expected winning participant/order. A deliberate-corruption fixture tests detecting inconsistent early events outside the displayed 100-event window (`convex/auction.ts`, `convex/lab.ts`, `tests/auction.test.ts`).
 - Actual isolated Convex validation: 16/16 contract tests, 25/25 browser checks, no page errors or outside browser requests. All four 100/250/500/1,000-bid runs passed ten checks. The largest completed 1,060 logical operations in 42.224 s, reconciled 1,008 stored requests, 163 accepted bids, 166 audit events and one order; 250 unverified attempts rejected, 12 burst requests limited, 20 bid replays, 19 settlement replays, one extra safe retry. Repeated the browser suite with the new art and checked the mobile lab at 320/390 px. Local Sentry SDK envelope remained sanitized; fresh npm audit on exact lockfile reported zero known advisories (`evidence/reconciliation-audit.md`, `evidence/local-stress.json`, `evidence/browser-summary.json`, `tests/live.mjs`).
 - Prepared a clean-checkout static release manifest and verification script (expected Git tree, MIME types and exact file hashes), plus isolated deployment/rollback instructions (`scripts/release.mjs`, `DEPLOYMENT.md`). Verified the manifest locally against all six files, intentionally changed bundled JavaScript and confirmed verification rejected it, then restored it and passed again. Rechecked public Build Break FAQ and preserved the separately verified public deployment of revision 003d981.
-- Earlier benchmark evidence is preserved in the respective historical Git commits; the latest local evidence files reflect the new runs. The new release is not yet deployed publicly. Cloud Sentry delivery was verified for revision 21cfd02; reverify on the new release. Eligibility and final submission remain pending.
+- Earlier benchmark evidence is preserved in the respective historical Git commits; the latest local evidence files reflect the new runs. At this local test stage the new release awaited public deployment. Cloud Sentry delivery had been verified for revision 21cfd02; final submission was pending.
+
+### 2026-12-29 — public reconciliation release
+
+- Deployed exact source revision `e57de8b4251400c3587e609e2482bafaf7e11786`, 16/16 contract tests, typechecked functions, trusted manifest verified six file hashes and root HTML (including new observatory art); normal TLS and cache revalidation.
+- Public Chromium verified 320/390 px no horizontal overflow, independent two-client auction, one-use invitation, realtime price, guest authorization, bid replay and one simulated order after lost acknowledgement. New artwork decoded at its full 1536×1024 dimension; 100-bid lab ran 160 logical operations in 7.669 s with all ten checks passing, downloadable report verified counts 108 requests/101 participants/14 accepted bids/17 audit rows/1 order.
+- Public Sentry emitted one new sanitized lost-ack event; HTTP 200 and matching event/release retrieved from the authorized account. No real funds, unexpected external requests or page errors. Evidence in `evidence/public-reconciliation-smoke.json`. Larger workloads are separately tested locally.
