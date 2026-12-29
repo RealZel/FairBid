@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "load real Convex sandbox",
+    "verification",
+    "bid",
+    "duplicate request",
+    "independent guest joined and updated owner in realtime",
+    "guest cannot close auction",
+    "local Sentry SDK envelope sanitized",
+    "close",
+    "lost acknowledgement and retry",
+    "ledger",
+    "live lab",
+    "mobile no horizontal overflow"
+  ],
+  "pageErrors": []
+}

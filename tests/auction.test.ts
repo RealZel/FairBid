@@ -1,0 +1,56 @@
+import {describe,it,expect} from "vitest";
+import {convexTest} from "convex-test";
+import {makeFunctionReference} from "convex/server";
+import schema from "../convex/schema";
+const modules=import.meta.glob("../convex/**/*.{ts,js}");
+const m=(x:string)=>makeFunctionReference<"mutation">("auction:"+x);
+const q=makeFunctionReference<"query">("auction:snapshot");
+const lab=makeFunctionReference<"action">("lab:run");
+let serial=0;
+async function setup(testOnly=true){
+ const t=convexTest(schema,modules);const owner="owner_"+(++serial),token="test-token-"+serial;
+ const {id}=await t.mutation(m("create"),{owner,token,invite:"invite_"+serial,challenge:12,testOnly});return {t,id,owner,token};
+}
+describe("actual Convex function contracts",()=>{
+ it("blocks unverified bid; verification only allows three guesses",async()=>{const {t,id,token}=await setup(false);
+ expect((await t.mutation(m("bid"),{auction:id,token,amount:25000,requestId:"req_12345"})).status).toBe("UNVERIFIED");
+ for(let i=0;i<3;i++)expect((await t.mutation(m("verify"),{auction:id,token,answer:0})).ok).toBe(false);
+ expect((await t.mutation(m("verify"),{auction:id,token,answer:19})).ok).toBe(false);
+ });
+ it("validates challenge and creates one bid across repeated identical requests",async()=>{const {t,id,owner,token}=await setup(false);
+ expect((await t.mutation(m("verify"),{auction:id,token,answer:19})).ok).toBe(true);
+ const args={auction:id,token,amount:25000,requestId:"id_123456"};
+ expect((await t.mutation(m("bid"),args)).status).toBe("ACCEPTED");
+ expect((await t.mutation(m("bid"),args)).status).toBe("REPLAY");
+ expect((await t.mutation(m("bid"),{...args,amount:26000})).status).toBe("KEY_CONFLICT");
+ const s=await t.query(q,{auction:id,owner});expect(s.bidCount).toBe(1);expect(s.topBid).toBe(25000);
+ });
+ it("rejects fractional and invalid bids, limits fresh requests, and denies wrong owner",async()=>{const {t,id,owner,token}=await setup();
+ const args={auction:id,token,amount:25000.1,requestId:"id_123456"};
+ expect((await t.mutation(m("bid"),args)).status).toBe("INVALID");
+ for(let i=0;i<8;i++)await t.mutation(m("bid"),{...args,amount:25000+100*i,requestId:"id_123456"+i});
+ expect((await t.mutation(m("bid"),{...args,amount:29000,requestId:"id_999999"})).status).toBe("RATE_LIMIT");
+ await expect(t.query(q,{auction:id,owner:owner+"!"})).rejects.toThrow("Sandbox access required");
+ });
+ it("rejects early settlement, closes, settles once, and rejects late bid",async()=>{const {t,id,owner,token}=await setup();
+ const args={auction:id,token,amount:25000,requestId:"id_123456"};
+ expect((await t.mutation(m("settle"),{auction:id,owner})).status).toBe("OPEN");
+ await t.mutation(m("bid"),args);await t.mutation(m("close"),{auction:id,owner});
+ expect((await t.mutation(m("bid"),{...args,requestId:"id_123457",amount:26000})).status).toBe("CLOSED");
+ const r=await t.mutation(m("settle"),{auction:id,owner});expect(r.status).toBe("SETTLED");
+ for(let i=0;i<20;i++){const next=await t.mutation(m("settle"),{auction:id,owner});expect(next.status).toBe("REPLAY");expect(next.orderId).toBe(r.orderId)}
+ const s=await t.query(q,{auction:id,owner});expect(s.orders).toHaveLength(1);expect(s.state).toBe("settled");expect(s.orders[0].amount).toBe(25000);
+ expect(s.audit.map((x:any)=>x.seq)).toEqual([4,3,2,1]);
+ });
+ it("lets a guest join by invitation without revealing or gaining owner rights",async()=>{const {t,id,owner}=await setup(false);
+ const guest=await t.mutation(m("join"),{auction:id,invite:"invite_"+serial,token:"guest-token-123",challenge:11});
+ expect(guest.owner).toBeUndefined();expect((await t.query(q,{auction:id,token:guest.token})).title).toBe("The Aurora Edition");
+ await expect(t.mutation(m("close"),{auction:id,owner:guest.token})).rejects.toThrow("Sandbox access required");
+ await expect(t.mutation(m("join"),{auction:id,invite:"wrong",token:"other-guest",challenge:12})).rejects.toThrow("Invitation unavailable");
+ expect((await t.mutation(m("verify"),{auction:id,token:guest.token,answer:18})).ok).toBe(true);
+ expect((await t.mutation(m("bid"),{auction:id,token:guest.token,amount:28000,requestId:"guest_req_01"})).status).toBe("ACCEPTED");
+ expect((await t.query(q,{auction:id,owner})).topBid).toBe(28000);
+ });
+ it("no winner means no order",async()=>{const {t,id,owner}=await setup();await t.mutation(m("close"),{auction:id,owner});expect((await t.mutation(m("settle"),{auction:id,owner})).status).toBe("NO_WINNER");expect((await t.query(q,{auction:id,owner})).orders).toHaveLength(0)});
+ it("rejects unbounded lab size",async()=>{const t=convexTest(schema,modules);await expect(t.action(lab,{size:1001})).rejects.toThrow("bounded")});
+});
