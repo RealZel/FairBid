@@ -141,4 +141,40 @@ describe("Convex auction contracts",()=>{
   const state=await t.query(q,{auction:id,owner});expect(state.orders[0].amount).toBe(max);expect(state.bidCount).toBe(1);
  });
 
+ it("reconciles all ledger rows, detects corruption outside the latest 100, and validates the winning actor",async()=>{
+  const {t,id,owner,token}=await setup(true);
+  const actors=Array.from({length:100},(_,i)=>({token:"reconcile_actor_"+i,label:"Synthetic "+i,verified:true}));
+  await t.mutation(m("labEnroll"),{auction:id,owner,batch:actors});
+  // Direct fixture writes deliberately model a complete, independently
+  // checkable ledger with >100 events; real mutations are exercised by E2E.
+  const seeded=await t.run(async ctx=>{
+   const ps=await ctx.db.query("participants").collect();
+   const host=ps.find(p=>p.label==="Host")!;
+   const at=Date.now();
+   for(let i=0;i<100;i++){
+    const p=ps.find(p=>p.label==="Synthetic "+i)!;
+    const seq=i+2,amount=25000+100*i,requestId="fixture_req_"+i;
+    await ctx.db.insert("bids",{auction:id,participant:p.token,label:p.label,amount,requestId,seq,at});
+    await ctx.db.insert("requests",{auction:id,participant:p.token,requestId,amount,status:"ACCEPTED",seq});
+    await ctx.db.insert("audit",{auction:id,seq,at,kind:"BID",message:"Synthetic fixture"});
+   }
+   for(let i=0;i<8;i++)await ctx.db.insert("requests",{auction:id,participant:host.token,requestId:"fixture_low_"+i,amount:25000,status:"LOW_BID"});
+   const winner=ps.find(p=>p.label==="Synthetic 99")!;
+   await ctx.db.patch(id,{topBid:34900,bidCount:100,winner:winner.token,seq:103,state:"settled"});
+   for(const [seq,kind] of [[102,"CLOSED"],[103,"SETTLED"]] as const)await ctx.db.insert("audit",{auction:id,seq,at,kind,message:"Synthetic fixture"});
+   const order=await ctx.db.insert("orders",{auction:id,winner:winner.token,amount:34900,state:"simulated",paymentKey:"settle:"+id,createdAt:at});
+   const early=(await ctx.db.query("audit").withIndex("by_auction_seq",q=>q.eq("auction",id)).first())!;
+   const bid=(await ctx.db.query("bids").withIndex("by_auction_seq",q=>q.eq("auction",id)).first())!;
+   return {order,early:early._id,bid:bid._id,host:host.token,first:ps.find(p=>p.label==="Synthetic 0")!._id};
+  });
+  const reconcile=makeFunctionReference<"query">("auction:reconcileLab"),args={auction:id,owner,size:100,expectedToken:actors[99].token,expectedAmount:34900};
+  const valid=await t.query(reconcile,args);
+  expect(valid.counts).toEqual({auditRows:103,bidRows:100,requestRows:108,participantRows:101,orderRows:1});
+  expect(Object.values(valid.checks).every(Boolean)).toBe(true);
+  await t.run(async ctx=>{await ctx.db.patch(seeded.early,{kind:"CORRUPTED"});await ctx.db.patch(seeded.order,{winner:seeded.host});await ctx.db.patch(seeded.bid,{amount:25001});await ctx.db.patch(seeded.first,{verified:false});});
+  const corrupt=await t.query(reconcile,args);
+  expect(corrupt.checks.auditOrdered).toBe(false);expect(corrupt.checks.exactlyOneOrder).toBe(false);expect(corrupt.checks.requestLedger).toBe(false);expect(corrupt.checks.eligibleBids).toBe(false);
+  await expect(t.query(reconcile,{...args,owner:token})).rejects.toThrow("Sandbox access required");
+ });
+
 });

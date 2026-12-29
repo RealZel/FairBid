@@ -13,7 +13,7 @@
 - **Auth:** short-lived invitation and scoped capability sessions (demo only, not verified identities)
 - **AI models:** none
 - **Started:** 2026-12-29T18:07:06Z
-- **Last updated:** 2026-12-29T21:23:40Z
+- **Last updated:** 2026-12-29T21:25:16Z
 
 ## Partner evidence
 
@@ -65,3 +65,11 @@
 - Account owner authorized an error-only React project through the official Sentry handoff and approved deployment. Added exact nonidentifying environment and source release metadata to the restricted event, with client reports disabled. Reran 15/15 contract tests and production build.
 - Published source revision `21cfd02dd86f8ffd06620a01412d45467e1f1b16` with authorized public DSN and exact ingestion origin in CSP. Actual Chromium browser triggered a single handled lost-ack fault, received HTTP 200, and authenticated Sentry CLI found issue FAIRBID-1 and exact matching event ID, one occurrence. Confirmed one simulated order, no user/request/breadcrumb/context/stacktrace, IP inference disabled, zero unexpected external requests and page errors. See `evidence/sentry-cloud-verification.json`.
 - No real assets or payments; no tracing, logging, session replay or source-map upload. Public demo uses Convex and Sentry with actual measured evidence; entrant eligibility, self-hosted Convex contest acceptance and final submission remain unresolved.
+
+### 2026-12-29 — full reconciliation and observatory (working tree)
+
+- Replaced the Integrity Lab artwork with an original pixel-art observatory in the same waterfront city and added a compact reconciliation summary, versioned 10/10 result, and downloadable synthetic audit report (`public/art/integrity-vault.png`, `src/main.tsx`, `src/style.css`).
+- Added an independent bounded internal Convex query that reconciles all stored lab bids, requests, participants, audit entries, and the expected winning participant/order. A deliberate-corruption fixture tests detecting inconsistent early events outside the displayed 100-event window (`convex/auction.ts`, `convex/lab.ts`, `tests/auction.test.ts`).
+- Actual isolated Convex validation: 16/16 contract tests, 25/25 browser checks, no page errors or outside browser requests. All four 100/250/500/1,000-bid runs passed ten checks. The largest completed 1,060 logical operations in 42.224 s, reconciled 1,008 stored requests, 163 accepted bids, 166 audit events and one order; 250 unverified attempts rejected, 12 burst requests limited, 20 bid replays, 19 settlement replays, one extra safe retry. Repeated the browser suite with the new art and checked the mobile lab at 320/390 px. Local Sentry SDK envelope remained sanitized; fresh npm audit on exact lockfile reported zero known advisories (`evidence/reconciliation-audit.md`, `evidence/local-stress.json`, `evidence/browser-summary.json`, `tests/live.mjs`).
+- Prepared a clean-checkout static release manifest and verification script (expected Git tree, MIME types and exact file hashes), plus isolated deployment/rollback instructions (`scripts/release.mjs`, `DEPLOYMENT.md`). Verified the manifest locally against all six files, intentionally changed bundled JavaScript and confirmed verification rejected it, then restored it and passed again. Rechecked public Build Break FAQ and preserved the separately verified public deployment of revision 003d981.
+- Earlier benchmark evidence is preserved in the respective historical Git commits; the latest local evidence files reflect the new runs. The new release is not yet deployed publicly. Cloud Sentry delivery was verified for revision 21cfd02; reverify on the new release. Eligibility and final submission remain pending.

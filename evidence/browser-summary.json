@@ -23,7 +23,9 @@
     "verified via Enter key",
     "live minimum tracks guest bid",
     "settlement status visible",
-    "mobile direct access to bidding panel"
+    "mobile direct access to bidding panel",
+    "downloaded real reconciled lab report",
+    "lab mobile results no horizontal overflow at 320 and 390px"
   ],
   "pageErrors": [],
   "externalRequests": []

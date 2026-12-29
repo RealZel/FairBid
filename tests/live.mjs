@@ -24,7 +24,7 @@ const source=await client.action(open,{});
 let results=[];
 for(const size of [100,250,500,1000]){
  const r=await client.action(run,{size,auction:source.id,owner:source.owner});
- assert.equal(r.winningAmount,r.expectedAmount); assert.equal(r.orderCount,1); assert.equal(r.settlementWrites,1); assert.equal(r.settlementReplays,19);assert.equal(r.replays,20);assert.equal(r.rateLimited,12);assert(r.passed);assert(Object.values(r.checks).every(Boolean));
+ assert.equal(r.winningAmount,r.expectedAmount); assert.equal(r.orderCount,1); assert.equal(r.settlementWrites,1); assert.equal(r.settlementReplays,19);assert.equal(r.replays,20);assert.equal(r.rateLimited,12);assert(r.passed);assert.equal(r.reportVersion,2);assert.equal(Object.keys(r.checks).length,10);assert.equal(r.reconciliation.requestRows,size+8);assert.equal(r.reconciliation.auditRows,r.reconciliation.bidRows+3);assert.equal(r.reconciliation.orderRows,1);assert(Object.values(r.checks).every(Boolean));
  results.push(r);console.log(JSON.stringify({size,elapsedMs:r.elapsedMs,winner:r.winner,orderCount:r.orderCount,statuses:r.statuses,rateLimited:r.rateLimited,settlementReplays:r.settlementReplays,contentionRetries:r.contentionRetries}));
 }
 await fs.writeFile("evidence/local-stress.json",JSON.stringify(results,null,2));
@@ -109,6 +109,7 @@ assert(envelopes.some(x=>x.includes("lost_ack")&&x.includes("Simulated settlemen
 assert(envelopes.every(x=>!x.includes(invite.split("#join=")[1].split(".")[1])));
 const payload=envelopes.flatMap(e=>e.split("\n")).map(line=>{try{return JSON.parse(line)}catch{return null}}).find(x=>x?.tags?.scenario==="lost_ack");
 assert(payload&&!payload.user&&!payload.request&&!payload.breadcrumbs&&!payload.contexts);assert.equal(payload.sdk?.settings?.infer_ip,"never");
+assert.equal(payload.environment,"production");if(process.env.VITE_FAIRBID_RELEASE)assert.equal(payload.release,"fairbid@"+process.env.VITE_FAIRBID_RELEASE);
 await fs.writeFile("evidence/sentry-local-envelope.json",JSON.stringify({note:"Actual Sentry SDK envelope captured by local HTTP test sink; no external Sentry delivery or dashboard verified.",event:payload},null,2));
 console.log("Settlement recovery and Sentry checks passed");
 await page.getByRole("button",{name:"Audit ledger"}).click();
@@ -118,10 +119,15 @@ await page.getByRole("button",{name:"Integrity lab"}).click();
 await page.getByRole("button",{name:"100",exact:true}).click();
 await page.getByRole("button",{name:"Run stress test"}).click();
 await page.getByText("Integrity invariants passed").waitFor({timeout:120000});
+const [download]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Download test report"}).click()]);
+assert.equal(download.suggestedFilename(),"fairbid-integrity-100-bids.json");
+const report=JSON.parse(await fs.readFile(await download.path(),"utf8"));
+assert.equal(report.reportVersion,2);assert.equal(report.reconciliation.requestRows,108);assert.equal(Object.keys(report.checks).length,10);assert(report.passed);assert(!JSON.stringify(report).includes(invite.split("#join=")[1].split(".")[1]));
 await page.locator(".lab-art").evaluate(img=>img.decode());
 assert(await page.locator(".lab-art").evaluate(img=>img.naturalWidth>0));
 await page.screenshot({path:"evidence/desktop-lab.png",fullPage:true});
-await page.setViewportSize({width:390,height:844});await page.getByRole("button",{name:"Live auction"}).click();
+for(const width of [320,390]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);}
+await page.getByRole("button",{name:"Live auction"}).click();
 await page.screenshot({path:"evidence/mobile-settled.png",fullPage:true});
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
 // Recreate an ambiguous response using a known *local synthetic* accepted request.
@@ -138,5 +144,5 @@ await pendingPage.getByText("1 accepted bids · Host").waitFor();
 await pendingPage.close();
 assert.deepEqual(errors,[]);assert.deepEqual(externalRequests,[]);
 await browser.close();sink.close();
-await fs.writeFile("evidence/browser-summary.json",JSON.stringify({passed:true,checks:["load real Convex sandbox","verification","verification survives reload","strict decimal validation","bid","duplicate request","independent guest joined and updated owner in realtime","guest cannot close auction","invitation is one use and URL fragment cleared","guest and owner sessions survive reload","local Sentry SDK envelope sanitized","close","lost acknowledgement and retry","ledger","live lab","mobile no horizontal overflow","ambiguous accepted bid retries exact key after reload","pixel-art assets load","live mobile overflow at 320 and 390px","verified via Enter key","live minimum tracks guest bid","settlement status visible","mobile direct access to bidding panel"],pageErrors:errors,externalRequests},null,2));
+await fs.writeFile("evidence/browser-summary.json",JSON.stringify({passed:true,checks:["load real Convex sandbox","verification","verification survives reload","strict decimal validation","bid","duplicate request","independent guest joined and updated owner in realtime","guest cannot close auction","invitation is one use and URL fragment cleared","guest and owner sessions survive reload","local Sentry SDK envelope sanitized","close","lost acknowledgement and retry","ledger","live lab","mobile no horizontal overflow","ambiguous accepted bid retries exact key after reload","pixel-art assets load","live mobile overflow at 320 and 390px","verified via Enter key","live minimum tracks guest bid","settlement status visible","mobile direct access to bidding panel","downloaded real reconciled lab report","lab mobile results no horizontal overflow at 320 and 390px"],pageErrors:errors,externalRequests},null,2));
 console.log("Browser end-to-end passed (desktop and mobile).");

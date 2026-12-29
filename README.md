@@ -6,7 +6,7 @@ FairBid makes auction integrity visible. It is an interactive, real-time sandbox
 
 [**Open the public FairBid demo**](https://fairbid.neuroweather.space:86/) · [Build log](hackathon.md) · [Judge walkthrough](SUBMISSION.md)
 
-> The redesigned frontend and updated lab action (`003d981`) are now deployed and have passed a live public smoke test. The app is a simulation: no money or assets move. Sentry cloud delivery is configured and independently verified on the live app.
+> The redesigned frontend and updated lab action at revision `003d981` are already deployed and publicly smoke-tested. This newer release adds the observatory art and independent ten-check ledger reconciliation; deploy and verify it separately using [deployment and release acceptance](DEPLOYMENT.md). The app is a simulation: no money or assets move. Sentry cloud delivery was verified on the live app at revision `21cfd02` (see `evidence/sentry-cloud-verification.json`).
 
 ![FairBid live bidding interface — The Aurora Edition](evidence/desktop-live-bidding.png)
 
@@ -24,14 +24,14 @@ A scarce-item release is not just a beautiful storefront. It is a concurrency, t
 | Lost settlement acknowledgement | One simulated order; a retried settlement returns the original order ID. Sentry captures the sanitized handled fault when configured. |
 | A winner displayed without a trace | Server-ordered audit events and real-time bid updates expose the result. |
 
-**The differentiator is demonstrability:** the Integrity Lab runs actual bounded concurrent requests against Convex and verifies eight explicit invariants, not a pre-computed dashboard. The system does not claim that existing marketplaces universally lack these controls or that this demo solves identity, bots, shill bidding, network latency or real payments.
+**The differentiator is demonstrability:** the Integrity Lab runs actual bounded concurrent requests against Convex and verifies ten explicit invariants, not a pre-computed dashboard. The system does not claim that existing marketplaces universally lack these controls or that this demo solves identity, bots, shill bidding, network latency or real payments.
 
 ## Judge's quick path
 
 1. Open a sandbox, complete demo verification, and place a bid. The displayed price updates from the database, and the next bid follows the live minimum until manually edited.
 2. Invite another participant in a separate private browser window. Bid there and watch the host's recent bids and price change in real time.
 3. Open **Demo controls**, replay the last request, then close, choose the simulated lost acknowledgement, and settle. Inspect the ledger for the single simulated order.
-4. Open **Integrity lab**, select 1,000 synthetic bids, and let the actual backend run. Review the pass/fail invariants and counts, including the 19 settlement retries.
+4. Open **Integrity lab**, select 100 synthetic bids for a quick interactive test (1,000 for the full qualification), and let the actual backend run. Review the 10/10 invariant result and counts, including the 19 settlement retries. Download the JSON test report (aggregate reconciliation counts and up to 100 recent events, no bearer secrets).
 
 [Original gallery art](public/art/aurora-city.png) · [Mobile screenshot](evidence/mobile-auction.png)
 
@@ -51,7 +51,7 @@ Open the URL Vite prints. The dashboard has three sections:
 - **Integrity lab**: run bounded synthetic workloads of 100, 250, 500 or 1,000 bid actions, then inspect actual outcome counters, verification rejects, extra burst throttling, duplicate bid replays, one winning order and settlement retries.
 - **Audit ledger**: inspect up to 100 most recent server-ordered accepted bids and state changes.
 
-The local lab submits batches of up to 25 concurrent calls, followed by 20 burst calls in waves of five from a dedicated rate-limit actor, 20 duplicate-bid replays and 20 concurrent settlement calls. Bounded retries reuse identical arguments for idempotent bid and settlement calls if the database retry budget is exhausted. Logical operation counts exclude these extra retries, which are reported separately. The number of accepted bids may vary because concurrent arrival is intentionally not ordered; the expected final winning amount and unique settlement are deterministic for the supplied synthetic workload. The lab tests our own sandbox only.
+The local lab submits batches of up to 25 concurrent calls, followed by 20 burst calls in waves of five from a dedicated rate-limit actor, 20 duplicate-bid replays and 20 concurrent settlement calls. Bounded retries reuse identical arguments for idempotent bid and settlement calls if the database retry budget is exhausted. Logical operation counts exclude these extra retries, which are reported separately. The number of accepted bids may vary because concurrent arrival is intentionally not ordered; the expected final winning amount and unique settlement are deterministic for the supplied synthetic workload. The lab tests our own sandbox only. An internal, bounded reconciliation query checks the entire synthetic ledger: every recorded request, accepted bid, participant, audit event and order. The expected winning participant is independently derived from the workload; the stored order must belong to that same participant, not merely have the same amount. The downloadable report is a synthetic audit summary, not a cryptographic proof.
 
 ## Sentry integration
 
@@ -88,22 +88,25 @@ VITE_CONVEX_URL=http://127.0.0.1:3210 node tests/live.mjs
 ```
 The browser test uses npm-distributed Chromium and a local-only HTTP envelope receiver. A fallback local-only test script for an existing official Convex backend binary is in `scripts/local-e2e.sh`. It sets CI mode to disable the Convex CLI's vendor telemetry, explicitly blanks the backend Sentry DSN, disables its beacon and requires a loopback-only browser test including HTTP/WebSocket routing. Use `CONVEX_BINARY` and optional `FAIRBID_CONVEX_PORT`, `FAIRBID_SITE_PORT`, `FAIRBID_FRONTEND_PORT`, `FAIRBID_SENTRY_PORT` to select an isolated local instance. This audit changed demo schema and capability hashing; use a fresh development database (do not delete or migrate an existing database without review). Use `FAIRBID_BROWSER_ONLY=1` to rerun only the browser phase without replacing prior stress evidence; the default runs all four workloads. Evidence files are actual generated test outputs in `evidence/`.
 
+## Release identity
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for staging, rollback and public acceptance. The clean-checkout build records Git commit/tree identity and hashes every static asset. Verification detects stale HTML, wrong image MIME types and changed assets; a trusted reference manifest is recommended to establish byte-for-byte correspondence with the operator’s build. This does not replace the live backend smoke test.
+
 ## Deployment checklist
 
 - [ ] Obtain owner approval and verify Build Break eligibility, rules and submission deadline.
 - [x] Deploy the actual functions to an authorized self-hosted Convex instance; verify public WebSocket queries, actions and mutations. Contest acceptance of self-hosted Convex remains to be confirmed.
-- [x] Configure the authorized React Sentry project and verify the actual handled public fault through an authenticated issue and event lookup; keep privacy-restricted error reporting. Review retention before any production use beyond the demo.
+- [x] Configure authorized Sentry project and verify actual handled public fault through authenticated issue and event lookup; keep privacy-restricted error reporting. Review retention before production use beyond the demo.
 - [x] Host the redesigned production Vite build at the [approved HTTPS frontend URL](https://fairbid.neuroweather.space:86/) with a trusted certificate and a restricted WebSocket proxy.
 - [ ] Review public-demo operational protections (global limits, scheduled retention and host-authorized lab are implemented); add per-network/account protections and assess scheduled cleanup and service costs after authorized public deployment; complete accessibility and cross-browser/device acceptance.
 - [x] Publish [the approved public GitHub repository](https://github.com/RealZel/FairBid) after reviewing the source, evidence, and common secret patterns; no private environment files, private keys, or test databases are included.
-- [x] Record public deployment and actual browser checks in `hackathon.md` and `evidence/public-smoke.json`; external Sentry delivery evidence is in `evidence/sentry-cloud-verification.json`.
-- [ ] Deploy the redesigned frontend and updated lab action to the authorized public instance, then re-run public smoke checks. No schema migration is required.
+- [x] Record public deployment and actual browser checks in `hackathon.md`, `evidence/public-smoke.json`, and `evidence/public-redesign-smoke.json`; external Sentry delivery evidence is in `evidence/sentry-cloud-verification.json`.
+- [ ] Deploy the redesigned frontend and strengthened lab functions to the authorized public instance, then re-run public smoke checks. No schema migration is required.
 - [ ] Record short demo video showing multi-client auction, stress lab, replay safety, and Sentry evidence; submit via official form only after approval.
 
 ## Public deployment smoke test
 
-The redesigned production build and updated backend action were deployed at source revision `003d9810853a1ba706a698307593ae4b85c326b1`. Independent public Chromium checks confirmed both pixel-art assets, 320/390 px layouts, verification and reload, bid validation and replay, single-use invitation, independent guest bidding and realtime price update, guest authorization restriction, and exactly one simulated order after a lost acknowledgement. The public 100-bid lab processed 160 synthetic logical operations in 8.81 seconds and passed all eight invariants, with zero browser page errors or external browser requests. TLS was verified normally. The larger local stress workloads remain separate evidence; no public 1,000-bid load is claimed. Separate cloud Sentry verification is recorded above.
-
+The redesigned production build and updated backend action were deployed at source revision `003d9810853a1ba706a698307593ae4b85c326b1`. Independent public Chromium checks confirmed both pixel-art assets, 320/390 px layouts, verification and reload, bid validation and replay, single-use invitation, independent guest bidding and realtime price update, guest authorization restriction, and exactly one simulated order after a lost acknowledgement. The public 100-bid lab processed 160 synthetic logical operations in 8.81 seconds and passed all eight invariants, with zero browser page errors or external browser requests. TLS was verified normally. The larger local stress workloads remain separate evidence; no public 1,000-bid load or Sentry cloud event is claimed.
 
 For the prior source commit `a30f213`, on December 29, 2026, an independent Chromium browser connected over valid HTTPS and the live Convex WebSocket, verified a synthetic session, submitted and replayed a bid, closed the auction and triggered a lost-acknowledgement settlement. The audit ledger showed one simulated order and charge. The 390 px mobile view had no horizontal overflow and no page errors occurred. The public edge rejected direct administrative HTTP routes and did not expose raw Convex ports. During DNS propagation, the browser used the verified public address with the actual hostname and normal TLS verification. This is a focused smoke test, not a production availability or security guarantee. See `evidence/public-smoke.json`.
 
@@ -118,22 +121,22 @@ This prototype does not prevent all bots, Sybil accounts, seller shill bidding, 
 - [Convex mutations](https://docs.convex.dev/functions/mutation-functions)
 - [Sentry React documentation](https://docs.sentry.io/platforms/javascript/guides/react/)
 
-## Verified local results (2026-12-29 UTC, redesigned version)
+## Verified local results (2026-12-29 UTC, reconciled version)
 
 Actual runs against a fresh official self-hosted Convex backend (synthetic only):
 
 | Bid actions | Logical operations | Seconds | Unverified rejects | Burst limited | Bid replays | Settlement writes | Settlement replays | Orders | Extra safe retries |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 100 | 160 | 7.307 | 25 | 12 | 20 | 1 | 19 | 1 | 0 |
-| 250 | 310 | 11.645 | 63 | 12 | 20 | 1 | 19 | 1 | 0 |
-| 500 | 560 | 27.501 | 125 | 12 | 20 | 1 | 19 | 1 | 2 |
-| 1,000 | 1,060 | 38.880 | 250 | 12 | 20 | 1 | 19 | 1 | 0 |
+| 100 | 160 | 5.726 | 25 | 12 | 20 | 1 | 19 | 1 | 0 |
+| 250 | 310 | 12.423 | 63 | 12 | 20 | 1 | 19 | 1 | 0 |
+| 500 | 560 | 21.379 | 125 | 12 | 20 | 1 | 19 | 1 | 0 |
+| 1,000 | 1,060 | 42.224 | 250 | 12 | 20 | 1 | 19 | 1 | 1 |
 
-Every run passed all eight invariants, including the predetermined highest eligible amount and a single correct simulated order. The 500-bid run recovered from two additional mutation retries; their original arguments were preserved. Concurrent workload batches were at most 25, so the 1,000-bid workload is **not** a claim of 1,000 simultaneous users. Accepted-bid counts and elapsed time vary with scheduling and hardware.
+Every run passed all ten invariants, including the predetermined highest eligible participant, complete audit sequence, one-to-one recorded bid/request correspondence, and a single correct simulated order. The 1,000-bid run reconciled 1,008 stored requests, 163 accepted bids, 166 audit events, 201 participants and one order. One additional safe mutation retry preserved the original arguments. Concurrent workload batches were at most 25, so the 1,000-bid workload is **not** a claim of 1,000 simultaneous users. Accepted-bid counts and elapsed time vary with scheduling and hardware.
 
-- **15/15** Convex contract tests passed.
-- **23/23** browser acceptance checks passed, including live minimum following, exact pending-bid retry, two-browser realtime bidding, one-use invitation, settlement and mobile layout at 320 and 390 px. No recorded page errors or external browser requests.
+- **16/16** Convex contract tests passed, including deliberate early ledger corruption and order winner mismatch detection.
+- **25/25** browser acceptance checks passed, including live minimum following, exact pending-bid retry, two-browser realtime bidding, one-use invitation, settlement, downloaded reconciliation report and mobile auction/lab layout at 320 and 390 px. No recorded page errors or external browser requests.
 - Configured TypeScript/Vite production build succeeded. The unchanged lockfile passed the fresh npm audit with zero known advisories. Vite emitted nonfatal `use client` bundling warnings from lucide-react.
-- The Sentry SDK emitted a sanitized envelope to the loopback receiver with IP inference disabled. No external dashboard delivery was tested.
+- The Sentry SDK emitted a sanitized envelope to the loopback receiver with IP inference disabled. External delivery was subsequently verified for the deployed prior source revision; see `evidence/sentry-cloud-verification.json`.
 
-Evidence: `evidence/local-stress.json`, `evidence/browser-summary.json`, `evidence/sentry-local-envelope.json`, `evidence/dependency-audit.json`, `evidence/redesign-audit.md`, and six actual local browser screenshots. `evidence/public-smoke.json` and `evidence/audit-report.md` retain the historical prior-version findings. The redesigned source is locally validated and also passed the public verification described in `evidence/public-redesign-smoke.json`.
+Evidence: `evidence/local-stress.json`, `evidence/browser-summary.json`, `evidence/sentry-local-envelope.json`, `evidence/dependency-audit.json`, `evidence/redesign-audit.md`, `evidence/reconciliation-audit.md`, and actual local browser screenshots. `evidence/public-smoke.json` and `evidence/audit-report.md` retain the historical prior-version findings. The cyberpunk redesign is publicly validated at `003d981` (see `evidence/public-redesign-smoke.json`). The new reconciliation release and observatory art are locally validated; their deployment remains pending.

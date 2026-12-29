@@ -1,130 +1,106 @@
 [
   {
-    "accepted": 18,
+    "accepted": 14,
     "attempts": 160,
     "audit": [
       {
-        "at": 1798577883503,
+        "at": 1798578769706,
         "kind": "SETTLED",
         "message": "One simulated order and charge created for the winning bid",
-        "seq": 21
-      },
-      {
-        "at": 1798577883454,
-        "kind": "CLOSED",
-        "message": "Sandbox closed; highest accepted bid wins",
-        "seq": 20
-      },
-      {
-        "at": 1798577881931,
-        "kind": "BID",
-        "message": "Synthetic 100 placed $350.00",
-        "seq": 19
-      },
-      {
-        "at": 1798577881875,
-        "kind": "BID",
-        "message": "Synthetic 099 placed $349.00",
-        "seq": 18
-      },
-      {
-        "at": 1798577881282,
-        "kind": "BID",
-        "message": "Synthetic 095 placed $345.00",
         "seq": 17
       },
       {
-        "at": 1798577880939,
-        "kind": "BID",
-        "message": "Synthetic 094 placed $344.00",
+        "at": 1798578769684,
+        "kind": "CLOSED",
+        "message": "Sandbox closed; highest accepted bid wins",
         "seq": 16
       },
       {
-        "at": 1798577880770,
+        "at": 1798578768928,
         "kind": "BID",
-        "message": "Synthetic 082 placed $332.00",
+        "message": "Synthetic 100 placed $350.00",
         "seq": 15
       },
       {
-        "at": 1798577880749,
+        "at": 1798578768580,
         "kind": "BID",
-        "message": "Synthetic 075 placed $325.00",
+        "message": "Synthetic 099 placed $349.00",
         "seq": 14
       },
       {
-        "at": 1798577880376,
+        "at": 1798578768479,
         "kind": "BID",
-        "message": "Synthetic 074 placed $324.00",
+        "message": "Synthetic 098 placed $348.00",
         "seq": 13
       },
       {
-        "at": 1798577880170,
+        "at": 1798578768242,
         "kind": "BID",
-        "message": "Synthetic 071 placed $321.00",
+        "message": "Synthetic 080 placed $330.00",
         "seq": 12
       },
       {
-        "at": 1798577879836,
+        "at": 1798578767541,
         "kind": "BID",
-        "message": "Synthetic 070 placed $320.00",
+        "message": "Synthetic 075 placed $325.00",
         "seq": 11
       },
       {
-        "at": 1798577879616,
+        "at": 1798578767275,
         "kind": "BID",
-        "message": "Synthetic 062 placed $312.00",
+        "message": "Synthetic 059 placed $309.00",
         "seq": 10
       },
       {
-        "at": 1798577879158,
+        "at": 1798578767036,
         "kind": "BID",
         "message": "Synthetic 050 placed $300.00",
         "seq": 9
       },
       {
-        "at": 1798577879026,
+        "at": 1798578766520,
         "kind": "BID",
-        "message": "Synthetic 047 placed $297.00",
+        "message": "Synthetic 048 placed $298.00",
         "seq": 8
       },
       {
-        "at": 1798577878708,
+        "at": 1798578765842,
         "kind": "BID",
-        "message": "Synthetic 043 placed $293.00",
+        "message": "Synthetic 047 placed $297.00",
         "seq": 7
       },
       {
-        "at": 1798577878478,
+        "at": 1798578765635,
         "kind": "BID",
-        "message": "Synthetic 040 placed $290.00",
+        "message": "Synthetic 026 placed $276.00",
         "seq": 6
       },
       {
-        "at": 1798577877861,
+        "at": 1798578765404,
         "kind": "BID",
         "message": "Synthetic 024 placed $274.00",
         "seq": 5
       },
       {
-        "at": 1798577877463,
+        "at": 1798578765145,
         "kind": "BID",
         "message": "Synthetic 023 placed $273.00",
         "seq": 4
       },
       {
-        "at": 1798577877104,
+        "at": 1798578764746,
         "kind": "BID",
-        "message": "Synthetic 019 placed $269.00",
+        "message": "Synthetic 022 placed $272.00",
         "seq": 3
       },
       {
-        "at": 1798577876800,
+        "at": 1798578764337,
         "kind": "BID",
-        "message": "Synthetic 010 placed $260.00",
+        "message": "Synthetic 008 placed $258.00",
         "seq": 2
       },
       {
-        "at": 1798577876651,
+        "at": 1798578764216,
         "kind": "OPENED",
         "message": "Sandbox auction opened; no real funds or assets",
         "seq": 1
@@ -132,278 +108,318 @@
     ],
     "checks": {
       "auditOrdered": true,
+      "eligibleBids": true,
       "exactlyOneOrder": true,
       "exactlyOneSettlement": true,
       "highestEligibleBid": true,
       "identicalBidReplays": true,
+      "requestLedger": true,
       "throttling": true,
       "unverifiedRejected": true,
       "validOutcomes": true
     },
     "contentionRetries": 0,
-    "elapsedMs": 7307,
+    "elapsedMs": 5726,
     "expectedAmount": 35000,
     "orderCount": 1,
     "passed": true,
     "rateLimited": 12,
+    "reconciliation": {
+      "auditRows": 17,
+      "bidRows": 14,
+      "orderRows": 1,
+      "participantRows": 101,
+      "requestRows": 108
+    },
     "replays": 20,
+    "reportVersion": 2,
     "settlementReplays": 19,
     "settlementWrites": 1,
     "size": 100,
     "statuses": {
-      "ACCEPTED": 18,
-      "LOW_BID": 57,
+      "ACCEPTED": 14,
+      "LOW_BID": 61,
       "UNVERIFIED": 25
     },
     "winner": "Synthetic 100",
     "winningAmount": 35000
   },
   {
-    "accepted": 38,
+    "accepted": 43,
     "attempts": 310,
     "audit": [
       {
-        "at": 1798577895216,
+        "at": 1798578781945,
         "kind": "SETTLED",
         "message": "One simulated order and charge created for the winning bid",
+        "seq": 46
+      },
+      {
+        "at": 1798578781920,
+        "kind": "CLOSED",
+        "message": "Sandbox closed; highest accepted bid wins",
+        "seq": 45
+      },
+      {
+        "at": 1798578780351,
+        "kind": "BID",
+        "message": "Synthetic 050 placed $500.00",
+        "seq": 44
+      },
+      {
+        "at": 1798578780036,
+        "kind": "BID",
+        "message": "Synthetic 047 placed $497.00",
+        "seq": 43
+      },
+      {
+        "at": 1798578779876,
+        "kind": "BID",
+        "message": "Synthetic 046 placed $496.00",
+        "seq": 42
+      },
+      {
+        "at": 1798578779711,
+        "kind": "BID",
+        "message": "Synthetic 031 placed $481.00",
         "seq": 41
       },
       {
-        "at": 1798577895105,
-        "kind": "CLOSED",
-        "message": "Sandbox closed; highest accepted bid wins",
+        "at": 1798578779108,
+        "kind": "BID",
+        "message": "Synthetic 024 placed $474.00",
         "seq": 40
       },
       {
-        "at": 1798577893728,
+        "at": 1798578778982,
         "kind": "BID",
-        "message": "Synthetic 050 placed $500.00",
+        "message": "Synthetic 023 placed $473.00",
         "seq": 39
       },
       {
-        "at": 1798577893568,
+        "at": 1798578778672,
         "kind": "BID",
-        "message": "Synthetic 047 placed $497.00",
+        "message": "Synthetic 019 placed $469.00",
         "seq": 38
       },
       {
-        "at": 1798577893498,
+        "at": 1798578778327,
         "kind": "BID",
-        "message": "Synthetic 034 placed $484.00",
+        "message": "Synthetic 018 placed $468.00",
         "seq": 37
       },
       {
-        "at": 1798577893016,
+        "at": 1798578777982,
         "kind": "BID",
-        "message": "Synthetic 024 placed $474.00",
+        "message": "Synthetic 011 placed $461.00",
         "seq": 36
       },
       {
-        "at": 1798577892672,
+        "at": 1798578777626,
         "kind": "BID",
-        "message": "Synthetic 004 placed $454.00",
+        "message": "Synthetic 200 placed $450.00",
         "seq": 35
       },
       {
-        "at": 1798577891977,
+        "at": 1798578777139,
         "kind": "BID",
-        "message": "Synthetic 200 placed $450.00",
+        "message": "Synthetic 199 placed $449.00",
         "seq": 34
       },
       {
-        "at": 1798577891885,
+        "at": 1798578776809,
         "kind": "BID",
-        "message": "Synthetic 199 placed $449.00",
+        "message": "Synthetic 195 placed $445.00",
         "seq": 33
       },
       {
-        "at": 1798577891811,
+        "at": 1798578776626,
         "kind": "BID",
-        "message": "Synthetic 194 placed $444.00",
+        "message": "Synthetic 186 placed $436.00",
         "seq": 32
       },
       {
-        "at": 1798577891732,
+        "at": 1798578775971,
         "kind": "BID",
-        "message": "Synthetic 178 placed $428.00",
+        "message": "Synthetic 175 placed $425.00",
         "seq": 31
       },
       {
-        "at": 1798577891147,
+        "at": 1798578775872,
         "kind": "BID",
-        "message": "Synthetic 175 placed $425.00",
+        "message": "Synthetic 174 placed $424.00",
         "seq": 30
       },
       {
-        "at": 1798577890826,
+        "at": 1798578775794,
         "kind": "BID",
-        "message": "Synthetic 166 placed $416.00",
+        "message": "Synthetic 171 placed $421.00",
         "seq": 29
       },
       {
-        "at": 1798577890690,
+        "at": 1798578775662,
         "kind": "BID",
-        "message": "Synthetic 160 placed $410.00",
+        "message": "Synthetic 151 placed $401.00",
         "seq": 28
       },
       {
-        "at": 1798577890534,
+        "at": 1798578775437,
         "kind": "BID",
-        "message": "Synthetic 159 placed $409.00",
+        "message": "Synthetic 150 placed $400.00",
         "seq": 27
       },
       {
-        "at": 1798577890206,
+        "at": 1798578775172,
         "kind": "BID",
-        "message": "Synthetic 156 placed $406.00",
+        "message": "Synthetic 148 placed $398.00",
         "seq": 26
       },
       {
-        "at": 1798577889967,
+        "at": 1798578774901,
         "kind": "BID",
-        "message": "Synthetic 150 placed $400.00",
+        "message": "Synthetic 146 placed $396.00",
         "seq": 25
       },
       {
-        "at": 1798577889798,
+        "at": 1798578774725,
         "kind": "BID",
-        "message": "Synthetic 147 placed $397.00",
+        "message": "Synthetic 130 placed $380.00",
         "seq": 24
       },
       {
-        "at": 1798577888979,
+        "at": 1798578774062,
         "kind": "BID",
-        "message": "Synthetic 144 placed $394.00",
+        "message": "Synthetic 124 placed $374.00",
         "seq": 23
       },
       {
-        "at": 1798577888863,
+        "at": 1798578773794,
         "kind": "BID",
-        "message": "Synthetic 140 placed $390.00",
+        "message": "Synthetic 123 placed $373.00",
         "seq": 22
       },
       {
-        "at": 1798577888400,
+        "at": 1798578773718,
         "kind": "BID",
-        "message": "Synthetic 124 placed $374.00",
+        "message": "Synthetic 120 placed $370.00",
         "seq": 21
       },
       {
-        "at": 1798577887999,
+        "at": 1798578773515,
         "kind": "BID",
-        "message": "Synthetic 120 placed $370.00",
+        "message": "Synthetic 118 placed $368.00",
         "seq": 20
       },
       {
-        "at": 1798577887819,
+        "at": 1798578773378,
         "kind": "BID",
-        "message": "Synthetic 103 placed $353.00",
+        "message": "Synthetic 102 placed $352.00",
         "seq": 19
       },
       {
-        "at": 1798577887626,
+        "at": 1798578773082,
         "kind": "BID",
         "message": "Synthetic 100 placed $350.00",
         "seq": 18
       },
       {
-        "at": 1798577887348,
+        "at": 1798578772865,
         "kind": "BID",
         "message": "Synthetic 099 placed $349.00",
         "seq": 17
       },
       {
-        "at": 1798577887087,
+        "at": 1798578772761,
         "kind": "BID",
-        "message": "Synthetic 098 placed $348.00",
+        "message": "Synthetic 096 placed $346.00",
         "seq": 16
       },
       {
-        "at": 1798577886897,
+        "at": 1798578772524,
         "kind": "BID",
-        "message": "Synthetic 094 placed $344.00",
+        "message": "Synthetic 080 placed $330.00",
         "seq": 15
       },
       {
-        "at": 1798577886748,
+        "at": 1798578771978,
         "kind": "BID",
-        "message": "Synthetic 080 placed $330.00",
+        "message": "Synthetic 075 placed $325.00",
         "seq": 14
       },
       {
-        "at": 1798577886482,
+        "at": 1798578771765,
         "kind": "BID",
-        "message": "Synthetic 075 placed $325.00",
+        "message": "Synthetic 074 placed $324.00",
         "seq": 13
       },
       {
-        "at": 1798577886378,
+        "at": 1798578771616,
         "kind": "BID",
-        "message": "Synthetic 074 placed $324.00",
+        "message": "Synthetic 072 placed $322.00",
         "seq": 12
       },
       {
-        "at": 1798577886146,
+        "at": 1798578771516,
         "kind": "BID",
-        "message": "Synthetic 071 placed $321.00",
+        "message": "Synthetic 054 placed $304.00",
         "seq": 11
       },
       {
-        "at": 1798577886013,
+        "at": 1798578771132,
         "kind": "BID",
-        "message": "Synthetic 070 placed $320.00",
+        "message": "Synthetic 050 placed $300.00",
         "seq": 10
       },
       {
-        "at": 1798577885909,
+        "at": 1798578770990,
         "kind": "BID",
-        "message": "Synthetic 052 placed $302.00",
+        "message": "Synthetic 048 placed $298.00",
         "seq": 9
       },
       {
-        "at": 1798577885530,
+        "at": 1798578770892,
         "kind": "BID",
-        "message": "Synthetic 050 placed $300.00",
+        "message": "Synthetic 044 placed $294.00",
         "seq": 8
       },
       {
-        "at": 1798577885391,
+        "at": 1798578770813,
         "kind": "BID",
-        "message": "Synthetic 048 placed $298.00",
+        "message": "Synthetic 028 placed $278.00",
         "seq": 7
       },
       {
-        "at": 1798577885130,
+        "at": 1798578770787,
         "kind": "BID",
-        "message": "Synthetic 044 placed $294.00",
+        "message": "Synthetic 024 placed $274.00",
         "seq": 6
       },
       {
-        "at": 1798577884972,
+        "at": 1798578770720,
         "kind": "BID",
-        "message": "Synthetic 028 placed $278.00",
+        "message": "Synthetic 023 placed $273.00",
         "seq": 5
       },
       {
-        "at": 1798577884400,
+        "at": 1798578770541,
         "kind": "BID",
-        "message": "Synthetic 024 placed $274.00",
+        "message": "Synthetic 022 placed $272.00",
         "seq": 4
       },
       {
-        "at": 1798577884297,
+        "at": 1798578770308,
         "kind": "BID",
-        "message": "Synthetic 020 placed $270.00",
+        "message": "Synthetic 019 placed $269.00",
         "seq": 3
       },
       {
-        "at": 1798577884167,
+        "at": 1798578770197,
         "kind": "BID",
-        "message": "Synthetic 003 placed $253.00",
+        "message": "Synthetic 002 placed $252.00",
         "seq": 2
       },
       {
-        "at": 1798577883984,
+        "at": 1798578769963,
         "kind": "OPENED",
         "message": "Sandbox auction opened; no real funds or assets",
         "seq": 1
@@ -411,500 +427,498 @@
     ],
     "checks": {
       "auditOrdered": true,
+      "eligibleBids": true,
       "exactlyOneOrder": true,
       "exactlyOneSettlement": true,
       "highestEligibleBid": true,
       "identicalBidReplays": true,
+      "requestLedger": true,
       "throttling": true,
       "unverifiedRejected": true,
       "validOutcomes": true
     },
     "contentionRetries": 0,
-    "elapsedMs": 11645,
+    "elapsedMs": 12423,
     "expectedAmount": 50000,
     "orderCount": 1,
     "passed": true,
     "rateLimited": 12,
+    "reconciliation": {
+      "auditRows": 46,
+      "bidRows": 43,
+      "orderRows": 1,
+      "participantRows": 201,
+      "requestRows": 258
+    },
     "replays": 20,
+    "reportVersion": 2,
     "settlementReplays": 19,
     "settlementWrites": 1,
     "size": 250,
     "statuses": {
-      "ACCEPTED": 38,
-      "LOW_BID": 149,
+      "ACCEPTED": 43,
+      "LOW_BID": 144,
       "UNVERIFIED": 63
     },
     "winner": "Synthetic 050",
     "winningAmount": 50000
   },
   {
-    "accepted": 75,
+    "accepted": 73,
     "attempts": 560,
     "audit": [
       {
-        "at": 1798577922804,
+        "at": 1798578803471,
         "kind": "SETTLED",
         "message": "One simulated order and charge created for the winning bid",
-        "seq": 78
-      },
-      {
-        "at": 1798577922778,
-        "kind": "CLOSED",
-        "message": "Sandbox closed; highest accepted bid wins",
-        "seq": 77
-      },
-      {
-        "at": 1798577921613,
-        "kind": "BID",
-        "message": "Synthetic 100 placed $750.00",
         "seq": 76
       },
       {
-        "at": 1798577921562,
-        "kind": "BID",
-        "message": "Synthetic 095 placed $745.00",
+        "at": 1798578803434,
+        "kind": "CLOSED",
+        "message": "Sandbox closed; highest accepted bid wins",
         "seq": 75
       },
       {
-        "at": 1798577921425,
+        "at": 1798578801758,
         "kind": "BID",
-        "message": "Synthetic 088 placed $738.00",
+        "message": "Synthetic 100 placed $750.00",
         "seq": 74
       },
       {
-        "at": 1798577920630,
+        "at": 1798578801398,
         "kind": "BID",
-        "message": "Synthetic 075 placed $725.00",
+        "message": "Synthetic 099 placed $749.00",
         "seq": 73
       },
       {
-        "at": 1798577920546,
+        "at": 1798578801267,
         "kind": "BID",
-        "message": "Synthetic 063 placed $713.00",
+        "message": "Synthetic 096 placed $746.00",
         "seq": 72
       },
       {
-        "at": 1798577920270,
+        "at": 1798578801102,
         "kind": "BID",
-        "message": "Synthetic 060 placed $710.00",
+        "message": "Synthetic 079 placed $729.00",
         "seq": 71
       },
       {
-        "at": 1798577919974,
+        "at": 1798578800551,
         "kind": "BID",
-        "message": "Synthetic 059 placed $709.00",
+        "message": "Synthetic 075 placed $725.00",
         "seq": 70
       },
       {
-        "at": 1798577919764,
+        "at": 1798578800410,
         "kind": "BID",
-        "message": "Synthetic 050 placed $700.00",
+        "message": "Synthetic 071 placed $721.00",
         "seq": 69
       },
       {
-        "at": 1798577919572,
+        "at": 1798578800248,
         "kind": "BID",
-        "message": "Synthetic 048 placed $698.00",
+        "message": "Synthetic 051 placed $701.00",
         "seq": 68
       },
       {
-        "at": 1798577919406,
+        "at": 1798578799886,
         "kind": "BID",
-        "message": "Synthetic 046 placed $696.00",
+        "message": "Synthetic 050 placed $700.00",
         "seq": 67
       },
       {
-        "at": 1798577919261,
+        "at": 1798578799822,
         "kind": "BID",
-        "message": "Synthetic 032 placed $682.00",
+        "message": "Synthetic 044 placed $694.00",
         "seq": 66
       },
       {
-        "at": 1798577918680,
+        "at": 1798578799566,
         "kind": "BID",
-        "message": "Synthetic 024 placed $674.00",
+        "message": "Synthetic 040 placed $690.00",
         "seq": 65
       },
       {
-        "at": 1798577918550,
+        "at": 1798578799204,
         "kind": "BID",
-        "message": "Synthetic 019 placed $669.00",
+        "message": "Synthetic 024 placed $674.00",
         "seq": 64
       },
       {
-        "at": 1798577918397,
+        "at": 1798578799064,
         "kind": "BID",
-        "message": "Synthetic 006 placed $656.00",
+        "message": "Synthetic 022 placed $672.00",
         "seq": 63
       },
       {
-        "at": 1798577918014,
+        "at": 1798578798897,
         "kind": "BID",
-        "message": "Synthetic 200 placed $650.00",
+        "message": "Synthetic 020 placed $670.00",
         "seq": 62
       },
       {
-        "at": 1798577917661,
+        "at": 1798578798823,
         "kind": "BID",
-        "message": "Synthetic 199 placed $649.00",
+        "message": "Synthetic 011 placed $661.00",
         "seq": 61
       },
       {
-        "at": 1798577917165,
+        "at": 1798578798583,
         "kind": "BID",
-        "message": "Synthetic 198 placed $648.00",
+        "message": "Synthetic 200 placed $650.00",
         "seq": 60
       },
       {
-        "at": 1798577916950,
+        "at": 1798578798255,
         "kind": "BID",
-        "message": "Synthetic 195 placed $645.00",
+        "message": "Synthetic 199 placed $649.00",
         "seq": 59
       },
       {
-        "at": 1798577916594,
+        "at": 1798578797791,
         "kind": "BID",
-        "message": "Synthetic 179 placed $629.00",
+        "message": "Synthetic 198 placed $648.00",
         "seq": 58
       },
       {
-        "at": 1798577916010,
+        "at": 1798578797520,
         "kind": "BID",
-        "message": "Synthetic 175 placed $625.00",
+        "message": "Synthetic 196 placed $646.00",
         "seq": 57
       },
       {
-        "at": 1798577915389,
+        "at": 1798578797155,
         "kind": "BID",
-        "message": "Synthetic 174 placed $624.00",
+        "message": "Synthetic 176 placed $626.00",
         "seq": 56
       },
       {
-        "at": 1798577914947,
+        "at": 1798578796459,
         "kind": "BID",
-        "message": "Synthetic 171 placed $621.00",
+        "message": "Synthetic 175 placed $625.00",
         "seq": 55
       },
       {
-        "at": 1798577914421,
+        "at": 1798578796250,
         "kind": "BID",
-        "message": "Synthetic 168 placed $618.00",
+        "message": "Synthetic 171 placed $621.00",
         "seq": 54
       },
       {
-        "at": 1798577914155,
+        "at": 1798578796083,
         "kind": "BID",
-        "message": "Synthetic 164 placed $614.00",
+        "message": "Synthetic 170 placed $620.00",
         "seq": 53
       },
       {
-        "at": 1798577914027,
+        "at": 1798578795983,
         "kind": "BID",
-        "message": "Synthetic 150 placed $600.00",
+        "message": "Synthetic 160 placed $610.00",
         "seq": 52
       },
       {
-        "at": 1798577913414,
+        "at": 1798578795318,
         "kind": "BID",
-        "message": "Synthetic 148 placed $598.00",
+        "message": "Synthetic 150 placed $600.00",
         "seq": 51
       },
       {
-        "at": 1798577913304,
+        "at": 1798578795165,
         "kind": "BID",
-        "message": "Synthetic 147 placed $597.00",
+        "message": "Synthetic 143 placed $593.00",
         "seq": 50
       },
       {
-        "at": 1798577912811,
+        "at": 1798578795088,
         "kind": "BID",
-        "message": "Synthetic 144 placed $594.00",
+        "message": "Synthetic 126 placed $576.00",
         "seq": 49
       },
       {
-        "at": 1798577912421,
+        "at": 1798578794472,
         "kind": "BID",
-        "message": "Synthetic 143 placed $593.00",
+        "message": "Synthetic 124 placed $574.00",
         "seq": 48
       },
       {
-        "at": 1798577912223,
+        "at": 1798578794271,
         "kind": "BID",
-        "message": "Synthetic 131 placed $581.00",
+        "message": "Synthetic 123 placed $573.00",
         "seq": 47
       },
       {
-        "at": 1798577911758,
+        "at": 1798578794137,
         "kind": "BID",
-        "message": "Synthetic 124 placed $574.00",
+        "message": "Synthetic 104 placed $554.00",
         "seq": 46
       },
       {
-        "at": 1798577911689,
+        "at": 1798578793763,
         "kind": "BID",
-        "message": "Synthetic 106 placed $556.00",
+        "message": "Synthetic 100 placed $550.00",
         "seq": 45
       },
       {
-        "at": 1798577911274,
+        "at": 1798578793657,
         "kind": "BID",
-        "message": "Synthetic 100 placed $550.00",
+        "message": "Synthetic 098 placed $548.00",
         "seq": 44
       },
       {
-        "at": 1798577911221,
+        "at": 1798578793393,
         "kind": "BID",
-        "message": "Synthetic 095 placed $545.00",
+        "message": "Synthetic 096 placed $546.00",
         "seq": 43
       },
       {
-        "at": 1798577911133,
+        "at": 1798578793228,
         "kind": "BID",
-        "message": "Synthetic 079 placed $529.00",
+        "message": "Synthetic 094 placed $544.00",
         "seq": 42
       },
       {
-        "at": 1798577910538,
+        "at": 1798578793086,
         "kind": "BID",
-        "message": "Synthetic 075 placed $525.00",
+        "message": "Synthetic 076 placed $526.00",
         "seq": 41
       },
       {
-        "at": 1798577910504,
+        "at": 1798578792503,
         "kind": "BID",
-        "message": "Synthetic 071 placed $521.00",
+        "message": "Synthetic 075 placed $525.00",
         "seq": 40
       },
       {
-        "at": 1798577910412,
+        "at": 1798578792291,
         "kind": "BID",
-        "message": "Synthetic 052 placed $502.00",
+        "message": "Synthetic 072 placed $522.00",
         "seq": 39
       },
       {
-        "at": 1798577910187,
+        "at": 1798578792050,
         "kind": "BID",
-        "message": "Synthetic 050 placed $500.00",
+        "message": "Synthetic 055 placed $505.00",
         "seq": 38
       },
       {
-        "at": 1798577909639,
+        "at": 1798578791635,
         "kind": "BID",
-        "message": "Synthetic 048 placed $498.00",
+        "message": "Synthetic 050 placed $500.00",
         "seq": 37
       },
       {
-        "at": 1798577909551,
+        "at": 1798578791429,
         "kind": "BID",
-        "message": "Synthetic 047 placed $497.00",
+        "message": "Synthetic 046 placed $496.00",
         "seq": 36
       },
       {
-        "at": 1798577909453,
+        "at": 1798578791347,
         "kind": "BID",
-        "message": "Synthetic 046 placed $496.00",
+        "message": "Synthetic 044 placed $494.00",
         "seq": 35
       },
       {
-        "at": 1798577909301,
+        "at": 1798578791283,
         "kind": "BID",
-        "message": "Synthetic 043 placed $493.00",
+        "message": "Synthetic 026 placed $476.00",
         "seq": 34
       },
       {
-        "at": 1798577909235,
+        "at": 1798578790760,
         "kind": "BID",
-        "message": "Synthetic 042 placed $492.00",
+        "message": "Synthetic 024 placed $474.00",
         "seq": 33
       },
       {
-        "at": 1798577909102,
+        "at": 1798578790663,
         "kind": "BID",
-        "message": "Synthetic 032 placed $482.00",
+        "message": "Synthetic 019 placed $469.00",
         "seq": 32
       },
       {
-        "at": 1798577908677,
+        "at": 1798578790543,
         "kind": "BID",
-        "message": "Synthetic 024 placed $474.00",
+        "message": "Synthetic 004 placed $454.00",
         "seq": 31
       },
       {
-        "at": 1798577908437,
+        "at": 1798578790475,
         "kind": "BID",
-        "message": "Synthetic 022 placed $472.00",
+        "message": "Synthetic 200 placed $450.00",
         "seq": 30
       },
       {
-        "at": 1798577908311,
+        "at": 1798578790067,
         "kind": "BID",
-        "message": "Synthetic 018 placed $468.00",
+        "message": "Synthetic 199 placed $449.00",
         "seq": 29
       },
       {
-        "at": 1798577908217,
+        "at": 1798578789968,
         "kind": "BID",
-        "message": "Synthetic 004 placed $454.00",
+        "message": "Synthetic 194 placed $444.00",
         "seq": 28
       },
       {
-        "at": 1798577907808,
+        "at": 1798578789884,
         "kind": "BID",
-        "message": "Synthetic 200 placed $450.00",
+        "message": "Synthetic 188 placed $438.00",
         "seq": 27
       },
       {
-        "at": 1798577907692,
+        "at": 1798578789088,
         "kind": "BID",
-        "message": "Synthetic 199 placed $449.00",
+        "message": "Synthetic 175 placed $425.00",
         "seq": 26
       },
       {
-        "at": 1798577907459,
+        "at": 1798578788694,
         "kind": "BID",
-        "message": "Synthetic 194 placed $444.00",
+        "message": "Synthetic 174 placed $424.00",
         "seq": 25
       },
       {
-        "at": 1798577907076,
+        "at": 1798578788314,
         "kind": "BID",
-        "message": "Synthetic 192 placed $442.00",
+        "message": "Synthetic 170 placed $420.00",
         "seq": 24
       },
       {
-        "at": 1798577906962,
+        "at": 1798578788158,
         "kind": "BID",
-        "message": "Synthetic 186 placed $436.00",
+        "message": "Synthetic 168 placed $418.00",
         "seq": 23
       },
       {
-        "at": 1798577906329,
+        "at": 1798578788085,
         "kind": "BID",
-        "message": "Synthetic 175 placed $425.00",
+        "message": "Synthetic 151 placed $401.00",
         "seq": 22
       },
       {
-        "at": 1798577906135,
+        "at": 1798578787675,
         "kind": "BID",
-        "message": "Synthetic 151 placed $401.00",
+        "message": "Synthetic 150 placed $400.00",
         "seq": 21
       },
       {
-        "at": 1798577905696,
+        "at": 1798578787314,
         "kind": "BID",
-        "message": "Synthetic 150 placed $400.00",
+        "message": "Synthetic 147 placed $397.00",
         "seq": 20
       },
       {
-        "at": 1798577904816,
+        "at": 1798578786950,
         "kind": "BID",
-        "message": "Synthetic 147 placed $397.00",
+        "message": "Synthetic 146 placed $396.00",
         "seq": 19
       },
       {
-        "at": 1798577904404,
+        "at": 1798578786795,
         "kind": "BID",
-        "message": "Synthetic 144 placed $394.00",
+        "message": "Synthetic 136 placed $386.00",
         "seq": 18
       },
       {
-        "at": 1798577903883,
+        "at": 1798578786415,
         "kind": "BID",
-        "message": "Synthetic 126 placed $376.00",
+        "message": "Synthetic 124 placed $374.00",
         "seq": 17
       },
       {
-        "at": 1798577901397,
+        "at": 1798578786250,
         "kind": "BID",
-        "message": "Synthetic 124 placed $374.00",
+        "message": "Synthetic 122 placed $372.00",
         "seq": 16
       },
       {
-        "at": 1798577901170,
+        "at": 1798578786015,
         "kind": "BID",
-        "message": "Synthetic 110 placed $360.00",
+        "message": "Synthetic 103 placed $353.00",
         "seq": 15
       },
       {
-        "at": 1798577900410,
+        "at": 1798578785473,
         "kind": "BID",
         "message": "Synthetic 100 placed $350.00",
         "seq": 14
       },
       {
-        "at": 1798577899940,
+        "at": 1798578785368,
         "kind": "BID",
         "message": "Synthetic 099 placed $349.00",
         "seq": 13
       },
       {
-        "at": 1798577899463,
+        "at": 1798578785092,
         "kind": "BID",
-        "message": "Synthetic 098 placed $348.00",
+        "message": "Synthetic 094 placed $344.00",
         "seq": 12
       },
       {
-        "at": 1798577899177,
+        "at": 1798578784906,
         "kind": "BID",
-        "message": "Synthetic 083 placed $333.00",
+        "message": "Synthetic 078 placed $328.00",
         "seq": 11
       },
       {
-        "at": 1798577898895,
+        "at": 1798578784414,
         "kind": "BID",
         "message": "Synthetic 075 placed $325.00",
         "seq": 10
       },
       {
-        "at": 1798577898386,
+        "at": 1798578784285,
         "kind": "BID",
-        "message": "Synthetic 074 placed $324.00",
+        "message": "Synthetic 072 placed $322.00",
         "seq": 9
       },
       {
-        "at": 1798577898172,
+        "at": 1798578784112,
         "kind": "BID",
-        "message": "Synthetic 051 placed $301.00",
+        "message": "Synthetic 052 placed $302.00",
         "seq": 8
       },
       {
-        "at": 1798577897515,
+        "at": 1798578783583,
         "kind": "BID",
         "message": "Synthetic 050 placed $300.00",
         "seq": 7
       },
       {
-        "at": 1798577897372,
+        "at": 1798578783337,
         "kind": "BID",
         "message": "Synthetic 046 placed $296.00",
         "seq": 6
       },
       {
-        "at": 1798577897160,
+        "at": 1798578783281,
         "kind": "BID",
-        "message": "Synthetic 036 placed $286.00",
+        "message": "Synthetic 043 placed $293.00",
         "seq": 5
       },
       {
-        "at": 1798577896899,
+        "at": 1798578783205,
         "kind": "BID",
-        "message": "Synthetic 024 placed $274.00",
+        "message": "Synthetic 031 placed $281.00",
         "seq": 4
       },
       {
-        "at": 1798577896203,
+        "at": 1798578782825,
         "kind": "BID",
-        "message": "Synthetic 023 placed $273.00",
+        "message": "Synthetic 024 placed $274.00",
         "seq": 3
       },
       {
-        "at": 1798577895971,
+        "at": 1798578782685,
         "kind": "BID",
-        "message": "Synthetic 006 placed $256.00",
+        "message": "Synthetic 011 placed $261.00",
         "seq": 2
       },
       {
-        "at": 1798577895668,
+        "at": 1798578782462,
         "kind": "OPENED",
         "message": "Sandbox auction opened; no real funds or assets",
         "seq": 1
@@ -912,660 +926,680 @@
     ],
     "checks": {
       "auditOrdered": true,
+      "eligibleBids": true,
       "exactlyOneOrder": true,
       "exactlyOneSettlement": true,
       "highestEligibleBid": true,
       "identicalBidReplays": true,
+      "requestLedger": true,
       "throttling": true,
       "unverifiedRejected": true,
       "validOutcomes": true
     },
-    "contentionRetries": 2,
-    "elapsedMs": 27501,
+    "contentionRetries": 0,
+    "elapsedMs": 21379,
     "expectedAmount": 75000,
     "orderCount": 1,
     "passed": true,
     "rateLimited": 12,
+    "reconciliation": {
+      "auditRows": 76,
+      "bidRows": 73,
+      "orderRows": 1,
+      "participantRows": 201,
+      "requestRows": 508
+    },
     "replays": 20,
+    "reportVersion": 2,
     "settlementReplays": 19,
     "settlementWrites": 1,
     "size": 500,
     "statuses": {
-      "ACCEPTED": 75,
-      "LOW_BID": 300,
+      "ACCEPTED": 73,
+      "LOW_BID": 302,
       "UNVERIFIED": 125
     },
     "winner": "Synthetic 100",
     "winningAmount": 75000
   },
   {
-    "accepted": 148,
+    "accepted": 163,
     "attempts": 1060,
     "audit": [
       {
-        "at": 1798577961453,
+        "at": 1798578845411,
         "kind": "SETTLED",
         "message": "One simulated order and charge created for the winning bid",
+        "seq": 166
+      },
+      {
+        "at": 1798578845382,
+        "kind": "CLOSED",
+        "message": "Sandbox closed; highest accepted bid wins",
+        "seq": 165
+      },
+      {
+        "at": 1798578843753,
+        "kind": "BID",
+        "message": "Synthetic 200 placed $1250.00",
+        "seq": 164
+      },
+      {
+        "at": 1798578843534,
+        "kind": "BID",
+        "message": "Synthetic 198 placed $1248.00",
+        "seq": 163
+      },
+      {
+        "at": 1798578843212,
+        "kind": "BID",
+        "message": "Synthetic 194 placed $1244.00",
+        "seq": 162
+      },
+      {
+        "at": 1798578843040,
+        "kind": "BID",
+        "message": "Synthetic 176 placed $1226.00",
+        "seq": 161
+      },
+      {
+        "at": 1798578842654,
+        "kind": "BID",
+        "message": "Synthetic 175 placed $1225.00",
+        "seq": 160
+      },
+      {
+        "at": 1798578842509,
+        "kind": "BID",
+        "message": "Synthetic 172 placed $1222.00",
+        "seq": 159
+      },
+      {
+        "at": 1798578842201,
+        "kind": "BID",
+        "message": "Synthetic 168 placed $1218.00",
+        "seq": 158
+      },
+      {
+        "at": 1798578842048,
+        "kind": "BID",
+        "message": "Synthetic 151 placed $1201.00",
+        "seq": 157
+      },
+      {
+        "at": 1798578842022,
+        "kind": "BID",
+        "message": "Synthetic 150 placed $1200.00",
+        "seq": 156
+      },
+      {
+        "at": 1798578841710,
+        "kind": "BID",
+        "message": "Synthetic 148 placed $1198.00",
+        "seq": 155
+      },
+      {
+        "at": 1798578841314,
+        "kind": "BID",
+        "message": "Synthetic 147 placed $1197.00",
+        "seq": 154
+      },
+      {
+        "at": 1798578841148,
+        "kind": "BID",
+        "message": "Synthetic 134 placed $1184.00",
+        "seq": 153
+      },
+      {
+        "at": 1798578841010,
+        "kind": "BID",
+        "message": "Synthetic 124 placed $1174.00",
+        "seq": 152
+      },
+      {
+        "at": 1798578840517,
+        "kind": "BID",
+        "message": "Synthetic 123 placed $1173.00",
         "seq": 151
       },
       {
-        "at": 1798577961426,
-        "kind": "CLOSED",
-        "message": "Sandbox closed; highest accepted bid wins",
+        "at": 1798578840245,
+        "kind": "BID",
+        "message": "Synthetic 102 placed $1152.00",
         "seq": 150
       },
       {
-        "at": 1798577959324,
+        "at": 1798578839719,
         "kind": "BID",
-        "message": "Synthetic 200 placed $1250.00",
+        "message": "Synthetic 100 placed $1150.00",
         "seq": 149
       },
       {
-        "at": 1798577959163,
+        "at": 1798578839535,
         "kind": "BID",
-        "message": "Synthetic 196 placed $1246.00",
+        "message": "Synthetic 098 placed $1148.00",
         "seq": 148
       },
       {
-        "at": 1798577958944,
+        "at": 1798578839157,
         "kind": "BID",
-        "message": "Synthetic 182 placed $1232.00",
+        "message": "Synthetic 076 placed $1126.00",
         "seq": 147
       },
       {
-        "at": 1798577958378,
+        "at": 1798578838603,
         "kind": "BID",
-        "message": "Synthetic 175 placed $1225.00",
+        "message": "Synthetic 075 placed $1125.00",
         "seq": 146
       },
       {
-        "at": 1798577958264,
+        "at": 1798578838547,
         "kind": "BID",
-        "message": "Synthetic 171 placed $1221.00",
+        "message": "Synthetic 070 placed $1120.00",
         "seq": 145
       },
       {
-        "at": 1798577958077,
+        "at": 1798578838318,
         "kind": "BID",
-        "message": "Synthetic 152 placed $1202.00",
+        "message": "Synthetic 055 placed $1105.00",
         "seq": 144
       },
       {
-        "at": 1798577957705,
+        "at": 1798578837825,
         "kind": "BID",
-        "message": "Synthetic 150 placed $1200.00",
+        "message": "Synthetic 050 placed $1100.00",
         "seq": 143
       },
       {
-        "at": 1798577957643,
+        "at": 1798578837508,
         "kind": "BID",
-        "message": "Synthetic 146 placed $1196.00",
+        "message": "Synthetic 048 placed $1098.00",
         "seq": 142
       },
       {
-        "at": 1798577957542,
+        "at": 1798578837290,
         "kind": "BID",
-        "message": "Synthetic 127 placed $1177.00",
+        "message": "Synthetic 047 placed $1097.00",
         "seq": 141
       },
       {
-        "at": 1798577957439,
+        "at": 1798578837109,
         "kind": "BID",
-        "message": "Synthetic 124 placed $1174.00",
+        "message": "Synthetic 034 placed $1084.00",
         "seq": 140
       },
       {
-        "at": 1798577957209,
+        "at": 1798578836792,
         "kind": "BID",
-        "message": "Synthetic 123 placed $1173.00",
+        "message": "Synthetic 024 placed $1074.00",
         "seq": 139
       },
       {
-        "at": 1798577956855,
+        "at": 1798578836634,
         "kind": "BID",
-        "message": "Synthetic 119 placed $1169.00",
+        "message": "Synthetic 023 placed $1073.00",
         "seq": 138
       },
       {
-        "at": 1798577956715,
+        "at": 1798578836505,
         "kind": "BID",
-        "message": "Synthetic 102 placed $1152.00",
+        "message": "Synthetic 022 placed $1072.00",
         "seq": 137
       },
       {
-        "at": 1798577956371,
+        "at": 1798578836335,
         "kind": "BID",
-        "message": "Synthetic 100 placed $1150.00",
+        "message": "Synthetic 020 placed $1070.00",
         "seq": 136
       },
       {
-        "at": 1798577956142,
+        "at": 1798578836281,
         "kind": "BID",
-        "message": "Synthetic 099 placed $1149.00",
+        "message": "Synthetic 019 placed $1069.00",
         "seq": 135
       },
       {
-        "at": 1798577955829,
+        "at": 1798578836191,
         "kind": "BID",
-        "message": "Synthetic 096 placed $1146.00",
+        "message": "Synthetic 018 placed $1068.00",
         "seq": 134
       },
       {
-        "at": 1798577955631,
+        "at": 1798578836109,
         "kind": "BID",
-        "message": "Synthetic 078 placed $1128.00",
+        "message": "Synthetic 002 placed $1052.00",
         "seq": 133
       },
       {
-        "at": 1798577955265,
+        "at": 1798578835770,
         "kind": "BID",
-        "message": "Synthetic 075 placed $1125.00",
+        "message": "Synthetic 200 placed $1050.00",
         "seq": 132
       },
       {
-        "at": 1798577954972,
+        "at": 1798578835671,
         "kind": "BID",
-        "message": "Synthetic 074 placed $1124.00",
+        "message": "Synthetic 198 placed $1048.00",
         "seq": 131
       },
       {
-        "at": 1798577954634,
+        "at": 1798578835544,
         "kind": "BID",
-        "message": "Synthetic 068 placed $1118.00",
+        "message": "Synthetic 182 placed $1032.00",
         "seq": 130
       },
       {
-        "at": 1798577954464,
+        "at": 1798578835230,
         "kind": "BID",
-        "message": "Synthetic 059 placed $1109.00",
+        "message": "Synthetic 175 placed $1025.00",
         "seq": 129
       },
       {
-        "at": 1798577954131,
+        "at": 1798578835079,
         "kind": "BID",
-        "message": "Synthetic 050 placed $1100.00",
+        "message": "Synthetic 174 placed $1024.00",
         "seq": 128
       },
       {
-        "at": 1798577953912,
+        "at": 1798578834980,
         "kind": "BID",
-        "message": "Synthetic 048 placed $1098.00",
+        "message": "Synthetic 154 placed $1004.00",
         "seq": 127
       },
       {
-        "at": 1798577953732,
+        "at": 1798578834631,
         "kind": "BID",
-        "message": "Synthetic 046 placed $1096.00",
+        "message": "Synthetic 150 placed $1000.00",
         "seq": 126
       },
       {
-        "at": 1798577953571,
+        "at": 1798578834514,
         "kind": "BID",
-        "message": "Synthetic 034 placed $1084.00",
+        "message": "Synthetic 148 placed $998.00",
         "seq": 125
       },
       {
-        "at": 1798577953188,
+        "at": 1798578834334,
         "kind": "BID",
-        "message": "Synthetic 024 placed $1074.00",
+        "message": "Synthetic 131 placed $981.00",
         "seq": 124
       },
       {
-        "at": 1798577952977,
+        "at": 1798578833458,
         "kind": "BID",
-        "message": "Synthetic 023 placed $1073.00",
+        "message": "Synthetic 124 placed $974.00",
         "seq": 123
       },
       {
-        "at": 1798577952806,
+        "at": 1798578833387,
         "kind": "BID",
-        "message": "Synthetic 022 placed $1072.00",
+        "message": "Synthetic 119 placed $969.00",
         "seq": 122
       },
       {
-        "at": 1798577952643,
+        "at": 1798578833293,
         "kind": "BID",
-        "message": "Synthetic 010 placed $1060.00",
+        "message": "Synthetic 102 placed $952.00",
         "seq": 121
       },
       {
-        "at": 1798577951968,
+        "at": 1798578832983,
         "kind": "BID",
-        "message": "Synthetic 200 placed $1050.00",
+        "message": "Synthetic 100 placed $950.00",
         "seq": 120
       },
       {
-        "at": 1798577951734,
+        "at": 1798578832932,
         "kind": "BID",
-        "message": "Synthetic 198 placed $1048.00",
+        "message": "Synthetic 095 placed $945.00",
         "seq": 119
       },
       {
-        "at": 1798577951622,
+        "at": 1798578832836,
         "kind": "BID",
-        "message": "Synthetic 187 placed $1037.00",
+        "message": "Synthetic 076 placed $926.00",
         "seq": 118
       },
       {
-        "at": 1798577951395,
+        "at": 1798578832454,
         "kind": "BID",
-        "message": "Synthetic 184 placed $1034.00",
+        "message": "Synthetic 075 placed $925.00",
         "seq": 117
       },
       {
-        "at": 1798577951183,
+        "at": 1798578832362,
         "kind": "BID",
-        "message": "Synthetic 176 placed $1026.00",
+        "message": "Synthetic 074 placed $924.00",
         "seq": 116
       },
       {
-        "at": 1798577950516,
+        "at": 1798578832108,
         "kind": "BID",
-        "message": "Synthetic 175 placed $1025.00",
+        "message": "Synthetic 071 placed $921.00",
         "seq": 115
       },
       {
-        "at": 1798577950369,
+        "at": 1798578832031,
         "kind": "BID",
-        "message": "Synthetic 172 placed $1022.00",
+        "message": "Synthetic 070 placed $920.00",
         "seq": 114
       },
       {
-        "at": 1798577950167,
+        "at": 1798578831944,
         "kind": "BID",
-        "message": "Synthetic 170 placed $1020.00",
+        "message": "Synthetic 054 placed $904.00",
         "seq": 113
       },
       {
-        "at": 1798577949784,
+        "at": 1798578831453,
         "kind": "BID",
-        "message": "Synthetic 168 placed $1018.00",
+        "message": "Synthetic 050 placed $900.00",
         "seq": 112
       },
       {
-        "at": 1798577949497,
+        "at": 1798578831280,
         "kind": "BID",
-        "message": "Synthetic 154 placed $1004.00",
+        "message": "Synthetic 047 placed $897.00",
         "seq": 111
       },
       {
-        "at": 1798577949427,
+        "at": 1798578831194,
         "kind": "BID",
-        "message": "Synthetic 150 placed $1000.00",
+        "message": "Synthetic 027 placed $877.00",
         "seq": 110
       },
       {
-        "at": 1798577949357,
+        "at": 1798578830620,
         "kind": "BID",
-        "message": "Synthetic 148 placed $998.00",
+        "message": "Synthetic 024 placed $874.00",
         "seq": 109
       },
       {
-        "at": 1798577948943,
+        "at": 1798578830331,
         "kind": "BID",
-        "message": "Synthetic 144 placed $994.00",
+        "message": "Synthetic 022 placed $872.00",
         "seq": 108
       },
       {
-        "at": 1798577948753,
+        "at": 1798578830179,
         "kind": "BID",
-        "message": "Synthetic 126 placed $976.00",
+        "message": "Synthetic 020 placed $870.00",
         "seq": 107
       },
       {
-        "at": 1798577948431,
+        "at": 1798578830089,
         "kind": "BID",
-        "message": "Synthetic 124 placed $974.00",
+        "message": "Synthetic 004 placed $854.00",
         "seq": 106
       },
       {
-        "at": 1798577948212,
+        "at": 1798578829900,
         "kind": "BID",
-        "message": "Synthetic 123 placed $973.00",
+        "message": "Synthetic 200 placed $850.00",
         "seq": 105
       },
       {
-        "at": 1798577947931,
+        "at": 1798578829462,
         "kind": "BID",
-        "message": "Synthetic 122 placed $972.00",
+        "message": "Synthetic 199 placed $849.00",
         "seq": 104
       },
       {
-        "at": 1798577947772,
+        "at": 1798578829159,
         "kind": "BID",
-        "message": "Synthetic 104 placed $954.00",
+        "message": "Synthetic 198 placed $848.00",
         "seq": 103
       },
       {
-        "at": 1798577947593,
+        "at": 1798578828949,
         "kind": "BID",
-        "message": "Synthetic 100 placed $950.00",
+        "message": "Synthetic 179 placed $829.00",
         "seq": 102
       },
       {
-        "at": 1798577947374,
+        "at": 1798578828911,
         "kind": "BID",
-        "message": "Synthetic 094 placed $944.00",
+        "message": "Synthetic 175 placed $825.00",
         "seq": 101
       },
       {
-        "at": 1798577947239,
+        "at": 1798578828530,
         "kind": "BID",
-        "message": "Synthetic 090 placed $940.00",
+        "message": "Synthetic 174 placed $824.00",
         "seq": 100
       },
       {
-        "at": 1798577947167,
+        "at": 1798578828278,
         "kind": "BID",
-        "message": "Synthetic 075 placed $925.00",
+        "message": "Synthetic 172 placed $822.00",
         "seq": 99
       },
       {
-        "at": 1798577946806,
+        "at": 1798578828016,
         "kind": "BID",
-        "message": "Synthetic 074 placed $924.00",
+        "message": "Synthetic 171 placed $821.00",
         "seq": 98
       },
       {
-        "at": 1798577946652,
+        "at": 1798578827912,
         "kind": "BID",
-        "message": "Synthetic 071 placed $921.00",
+        "message": "Synthetic 152 placed $802.00",
         "seq": 97
       },
       {
-        "at": 1798577946425,
+        "at": 1798578827691,
         "kind": "BID",
-        "message": "Synthetic 052 placed $902.00",
+        "message": "Synthetic 150 placed $800.00",
         "seq": 96
       },
       {
-        "at": 1798577946023,
+        "at": 1798578827576,
         "kind": "BID",
-        "message": "Synthetic 050 placed $900.00",
+        "message": "Synthetic 148 placed $798.00",
         "seq": 95
       },
       {
-        "at": 1798577945736,
+        "at": 1798578827278,
         "kind": "BID",
-        "message": "Synthetic 047 placed $897.00",
+        "message": "Synthetic 147 placed $797.00",
         "seq": 94
       },
       {
-        "at": 1798577945572,
+        "at": 1798578827131,
         "kind": "BID",
-        "message": "Synthetic 046 placed $896.00",
+        "message": "Synthetic 146 placed $796.00",
         "seq": 93
       },
       {
-        "at": 1798577945483,
+        "at": 1798578826906,
         "kind": "BID",
-        "message": "Synthetic 031 placed $881.00",
+        "message": "Synthetic 126 placed $776.00",
         "seq": 92
       },
       {
-        "at": 1798577945405,
+        "at": 1798578826540,
         "kind": "BID",
-        "message": "Synthetic 024 placed $874.00",
+        "message": "Synthetic 124 placed $774.00",
         "seq": 91
       },
       {
-        "at": 1798577945048,
+        "at": 1798578826478,
         "kind": "BID",
-        "message": "Synthetic 023 placed $873.00",
+        "message": "Synthetic 123 placed $773.00",
         "seq": 90
       },
       {
-        "at": 1798577944909,
+        "at": 1798578826336,
         "kind": "BID",
-        "message": "Synthetic 022 placed $872.00",
+        "message": "Synthetic 122 placed $772.00",
         "seq": 89
       },
       {
-        "at": 1798577944782,
+        "at": 1798578826257,
         "kind": "BID",
-        "message": "Synthetic 016 placed $866.00",
+        "message": "Synthetic 120 placed $770.00",
         "seq": 88
       },
       {
-        "at": 1798577944153,
+        "at": 1798578826041,
         "kind": "BID",
-        "message": "Synthetic 200 placed $850.00",
+        "message": "Synthetic 118 placed $768.00",
         "seq": 87
       },
       {
-        "at": 1798577943919,
+        "at": 1798578825856,
         "kind": "BID",
-        "message": "Synthetic 196 placed $846.00",
+        "message": "Synthetic 104 placed $754.00",
         "seq": 86
       },
       {
-        "at": 1798577943744,
+        "at": 1798578825156,
         "kind": "BID",
-        "message": "Synthetic 183 placed $833.00",
+        "message": "Synthetic 100 placed $750.00",
         "seq": 85
       },
       {
-        "at": 1798577942983,
+        "at": 1798578825040,
         "kind": "BID",
-        "message": "Synthetic 175 placed $825.00",
+        "message": "Synthetic 099 placed $749.00",
         "seq": 84
       },
       {
-        "at": 1798577942659,
+        "at": 1798578824927,
         "kind": "BID",
-        "message": "Synthetic 172 placed $822.00",
+        "message": "Synthetic 098 placed $748.00",
         "seq": 83
       },
       {
-        "at": 1798577942456,
+        "at": 1798578824795,
         "kind": "BID",
-        "message": "Synthetic 171 placed $821.00",
+        "message": "Synthetic 095 placed $745.00",
         "seq": 82
       },
       {
-        "at": 1798577942384,
+        "at": 1798578824675,
         "kind": "BID",
-        "message": "Synthetic 151 placed $801.00",
+        "message": "Synthetic 076 placed $726.00",
         "seq": 81
       },
       {
-        "at": 1798577942370,
+        "at": 1798578824201,
         "kind": "BID",
-        "message": "Synthetic 150 placed $800.00",
+        "message": "Synthetic 075 placed $725.00",
         "seq": 80
       },
       {
-        "at": 1798577941963,
+        "at": 1798578824111,
         "kind": "BID",
-        "message": "Synthetic 148 placed $798.00",
+        "message": "Synthetic 072 placed $722.00",
         "seq": 79
       },
       {
-        "at": 1798577941862,
+        "at": 1798578823704,
         "kind": "BID",
-        "message": "Synthetic 146 placed $796.00",
+        "message": "Synthetic 071 placed $721.00",
         "seq": 78
       },
       {
-        "at": 1798577941758,
+        "at": 1798578823571,
         "kind": "BID",
-        "message": "Synthetic 127 placed $777.00",
+        "message": "Synthetic 063 placed $713.00",
         "seq": 77
       },
       {
-        "at": 1798577941216,
+        "at": 1798578823311,
         "kind": "BID",
-        "message": "Synthetic 124 placed $774.00",
+        "message": "Synthetic 050 placed $700.00",
         "seq": 76
       },
       {
-        "at": 1798577941118,
+        "at": 1798578822918,
         "kind": "BID",
-        "message": "Synthetic 122 placed $772.00",
+        "message": "Synthetic 046 placed $696.00",
         "seq": 75
       },
       {
-        "at": 1798577940988,
+        "at": 1798578822723,
         "kind": "BID",
-        "message": "Synthetic 102 placed $752.00",
+        "message": "Synthetic 044 placed $694.00",
         "seq": 74
       },
       {
-        "at": 1798577940607,
+        "at": 1798578822604,
         "kind": "BID",
-        "message": "Synthetic 100 placed $750.00",
+        "message": "Synthetic 034 placed $684.00",
         "seq": 73
       },
       {
-        "at": 1798577940390,
+        "at": 1798578822242,
         "kind": "BID",
-        "message": "Synthetic 094 placed $744.00",
+        "message": "Synthetic 024 placed $674.00",
         "seq": 72
       },
       {
-        "at": 1798577940233,
+        "at": 1798578822020,
         "kind": "BID",
-        "message": "Synthetic 079 placed $729.00",
+        "message": "Synthetic 022 placed $672.00",
         "seq": 71
       },
       {
-        "at": 1798577939748,
+        "at": 1798578821918,
         "kind": "BID",
-        "message": "Synthetic 075 placed $725.00",
+        "message": "Synthetic 003 placed $653.00",
         "seq": 70
       },
       {
-        "at": 1798577939604,
+        "at": 1798578821417,
         "kind": "BID",
-        "message": "Synthetic 074 placed $724.00",
+        "message": "Synthetic 200 placed $650.00",
         "seq": 69
       },
       {
-        "at": 1798577939450,
+        "at": 1798578821250,
         "kind": "BID",
-        "message": "Synthetic 051 placed $701.00",
+        "message": "Synthetic 199 placed $649.00",
         "seq": 68
       },
       {
-        "at": 1798577939194,
+        "at": 1798578821071,
         "kind": "BID",
-        "message": "Synthetic 050 placed $700.00",
+        "message": "Synthetic 182 placed $632.00",
         "seq": 67
-      },
-      {
-        "at": 1798577939022,
-        "kind": "BID",
-        "message": "Synthetic 048 placed $698.00",
-        "seq": 66
-      },
-      {
-        "at": 1798577938817,
-        "kind": "BID",
-        "message": "Synthetic 044 placed $694.00",
-        "seq": 65
-      },
-      {
-        "at": 1798577938542,
-        "kind": "BID",
-        "message": "Synthetic 026 placed $676.00",
-        "seq": 64
-      },
-      {
-        "at": 1798577938057,
-        "kind": "BID",
-        "message": "Synthetic 024 placed $674.00",
-        "seq": 63
-      },
-      {
-        "at": 1798577937840,
-        "kind": "BID",
-        "message": "Synthetic 023 placed $673.00",
-        "seq": 62
-      },
-      {
-        "at": 1798577937530,
-        "kind": "BID",
-        "message": "Synthetic 002 placed $652.00",
-        "seq": 61
-      },
-      {
-        "at": 1798577937202,
-        "kind": "BID",
-        "message": "Synthetic 200 placed $650.00",
-        "seq": 60
-      },
-      {
-        "at": 1798577937134,
-        "kind": "BID",
-        "message": "Synthetic 198 placed $648.00",
-        "seq": 59
-      },
-      {
-        "at": 1798577936785,
-        "kind": "BID",
-        "message": "Synthetic 196 placed $646.00",
-        "seq": 58
-      },
-      {
-        "at": 1798577936687,
-        "kind": "BID",
-        "message": "Synthetic 180 placed $630.00",
-        "seq": 57
-      },
-      {
-        "at": 1798577936046,
-        "kind": "BID",
-        "message": "Synthetic 175 placed $625.00",
-        "seq": 56
-      },
-      {
-        "at": 1798577935818,
-        "kind": "BID",
-        "message": "Synthetic 171 placed $621.00",
-        "seq": 55
-      },
-      {
-        "at": 1798577935633,
-        "kind": "BID",
-        "message": "Synthetic 151 placed $601.00",
-        "seq": 54
-      },
-      {
-        "at": 1798577935277,
-        "kind": "BID",
-        "message": "Synthetic 150 placed $600.00",
-        "seq": 53
-      },
-      {
-        "at": 1798577935110,
-        "kind": "BID",
-        "message": "Synthetic 146 placed $596.00",
-        "seq": 52
       }
     ],
     "checks": {
       "auditOrdered": true,
+      "eligibleBids": true,
       "exactlyOneOrder": true,
       "exactlyOneSettlement": true,
       "highestEligibleBid": true,
       "identicalBidReplays": true,
+      "requestLedger": true,
       "throttling": true,
       "unverifiedRejected": true,
       "validOutcomes": true
     },
-    "contentionRetries": 0,
-    "elapsedMs": 38880,
+    "contentionRetries": 1,
+    "elapsedMs": 42224,
     "expectedAmount": 125000,
     "orderCount": 1,
     "passed": true,
     "rateLimited": 12,
+    "reconciliation": {
+      "auditRows": 166,
+      "bidRows": 163,
+      "orderRows": 1,
+      "participantRows": 201,
+      "requestRows": 1008
+    },
     "replays": 20,
+    "reportVersion": 2,
     "settlementReplays": 19,
     "settlementWrites": 1,
     "size": 1000,
     "statuses": {
-      "ACCEPTED": 148,
-      "LOW_BID": 602,
+      "ACCEPTED": 163,
+      "LOW_BID": 587,
       "UNVERIFIED": 250
     },
     "winner": "Synthetic 200",

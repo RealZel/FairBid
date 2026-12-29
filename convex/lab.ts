@@ -3,6 +3,7 @@ import {makeFunctionReference} from "convex/server";
 import {v} from "convex/values";
 const ref=(name:string)=>makeFunctionReference<"mutation">("auction:"+name);
 const queryRef=makeFunctionReference<"query">("auction:snapshot");
+const reconcileRef=makeFunctionReference<"query">("auction:reconcileLab");
 export const run=action({args:{auction:v.id("auctions"),owner:v.string(),size:v.number()},handler:async(ctx,args):Promise<any>=>{
   if(![100,250,500,1000].includes(args.size))throw Error("Choose a bounded synthetic load");
   const started=Date.now(),owner=crypto.randomUUID(),token=crypto.randomUUID();
@@ -45,22 +46,22 @@ export const run=action({args:{auction:v.id("auctions"),owner:v.string(),size:v.
   const snapshot:any=await ctx.runQuery(queryRef,{auction:id,owner});
   if(!snapshot)throw Error("Synthetic sandbox unavailable");
   const statuses:Record<string,number>={};for(const r of results)statuses[r.status]=(statuses[r.status]||0)+1;
-  const expectedAmount=Math.max(...operations.filter((x,i)=>actors[i%actors.length].verified).map(x=>x.amount));
+  const eligible=operations.filter((_,i)=>actors[i%actors.length].verified);
+  const expectedOp=eligible[eligible.length-1];
+  const expectedAmount=expectedOp.amount;
+  const reconciliation=await ctx.runQuery(reconcileRef,{auction:id,owner,size:args.size,expectedToken:expectedOp.token,expectedAmount});
   const expectedUnverified=operations.filter((_,i)=>!actors[i%actors.length].verified).length;
   const expectedRateLimited=12;
   const settlementWrites=settlements.filter((r:any)=>r.status==="SETTLED").length;
   const settlementReplays=settlements.filter((r:any)=>r.status==="REPLAY").length;
   const replayCount=replays.filter((r:any)=>r.status==="REPLAY"&&r.original==="ACCEPTED").length;
-  const auditOrdered=snapshot.audit.every((x:any,i:number)=>i===0||snapshot.audit[i-1].seq===x.seq+1);
   const checks={
-    exactlyOneOrder:snapshot.orders.length===1&&snapshot.orders[0].amount===expectedAmount,
+    ...reconciliation.checks,
     exactlyOneSettlement:settlementWrites===1&&settlementReplays===19&&new Set(settlements.map((x:any)=>x.orderId)).size===1,
-    highestEligibleBid:snapshot.topBid===expectedAmount,
     identicalBidReplays:replayCount===20,
     throttling:rateLimited===expectedRateLimited&&burst.filter(r=>r.status==="LOW_BID").length===8,
     unverifiedRejected:statuses.UNVERIFIED===expectedUnverified,
     validOutcomes:(statuses.ACCEPTED??0)+(statuses.LOW_BID??0)+(statuses.UNVERIFIED??0)===args.size,
-    auditOrdered,
   };
-  return {size:args.size,attempts:args.size+60,contentionRetries,statuses,rateLimited,accepted:statuses.ACCEPTED??0,replays:replayCount,settlementWrites,settlementReplays,orderCount:snapshot.orders.length,winner:snapshot.winner,winningAmount:snapshot.topBid,expectedAmount,elapsedMs:Date.now()-started,audit:snapshot.audit,checks,passed:Object.values(checks).every(Boolean)};
+  return {reportVersion:2,reconciliation:reconciliation.counts,size:args.size,attempts:args.size+60,contentionRetries,statuses,rateLimited,accepted:statuses.ACCEPTED??0,replays:replayCount,settlementWrites,settlementReplays,orderCount:snapshot.orders.length,winner:snapshot.winner,winningAmount:snapshot.topBid,expectedAmount,elapsedMs:Date.now()-started,audit:snapshot.audit,checks,passed:Object.values(checks).every(Boolean)};
 }});

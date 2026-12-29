@@ -19,7 +19,7 @@ Baseline: `dccc58ead8828a9912609777580ed0cf37fd258b`, the previously deployed pu
 - Sentry's local SDK transport and sanitization are tested; a real authorized Sentry project, exact ingestion-origin CSP allowance and dashboard verification are still required for public event delivery.
 - Bounded lab quotas still permit deliberate shared-capacity exhaustion by anonymous clients. A production deployment needs independently reviewed access controls, resource protections and monitoring. Tests assess Chromium desktop/mobile; they do not prove every browser, device or accessibility use case.
 
-## Final observed results
+## Observed results for the previous redesign (historical)
 
 - All 15 contract tests passed; the TypeScript/Vite build succeeded. Nonfatal dependency bundling warnings do not prevent output.
 - All four full synthetic stress workloads passed all eight explicit invariant checks. At 1,000 bids: 1,060 logical operations, 38.880 seconds, 12 burst requests limited, 250 unverified rejects, 20 exact bid replays, one simulated order/charge and 19 settlement retries. The 500-bid run recovered two extra safe retries.

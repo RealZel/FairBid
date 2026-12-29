@@ -1,4 +1,4 @@
-import {mutation,query,internalMutation,action,type MutationCtx,type QueryCtx} from "./_generated/server";
+import {mutation,query,internalMutation,internalQuery,action,type MutationCtx,type QueryCtx} from "./_generated/server";
 import type {Doc,Id} from "./_generated/dataModel";
 import {makeFunctionReference} from "convex/server";
 import {v} from "convex/values";
@@ -154,6 +154,46 @@ export const snapshot=query({args:{auction:auctionId,owner:v.optional(v.string()
   return {title:a.title,state:a.state,floor:a.floor,topBid:a.topBid,bidCount:a.bidCount,closesAt:a.closesAt,retainUntil:a.retainUntil,winner:winner?.label??null,isOwner,
     participant:participant?{verified:participant.verified,chances:Math.max(0,3-participant.attempts),label:participant.label}:null,
     bids:bids.map(b=>({label:b.label,amount:b.amount,seq:b.seq,at:b.at})),audit:audit.map(x=>({seq:x.seq,kind:x.kind,message:x.message,at:x.at})),orders:orders.map(o=>({amount:o.amount,state:o.state,createdAt:o.createdAt})),testOnly:a.testOnly};
+}});
+// Independent bounded reconciliation of the entire synthetic ledger. This is
+// internal-only, never an endpoint exposing participant digests or raw keys.
+export const reconcileLab=internalQuery({args:{
+  auction:auctionId,owner:v.string(),size:v.number(),expectedToken:v.string(),expectedAmount:v.number()
+},handler:async(ctx,args)=>{
+  const a=await getOwner(ctx,args.auction,args.owner);
+  if(!a.testOnly||![100,250,500,1000].includes(args.size))throw Error("Lab only");
+  const [bids,audit,requests,participants,orders]=await Promise.all([
+    ctx.db.query("bids").withIndex("by_auction_seq",q=>q.eq("auction",a._id)).take(1001),
+    ctx.db.query("audit").withIndex("by_auction_seq",q=>q.eq("auction",a._id)).take(1004),
+    ctx.db.query("requests").withIndex("by_key",q=>q.eq("auction",a._id)).take(1009),
+    ctx.db.query("participants").withIndex("by_auction_token",q=>q.eq("auction",a._id)).take(202),
+    ctx.db.query("orders").withIndex("by_auction",q=>q.eq("auction",a._id)).take(2),
+  ]);
+  const expectedHash=await requiredHash(args.expectedToken);
+  const byParticipant=new Map(participants.map(p=>[p.token,p]));
+  const requestKey=(p:string,r:string)=>p+":"+r;
+  const byRequest=new Map(requests.map(r=>[requestKey(r.participant,r.requestId),r]));
+  const byBid=new Map(bids.map(b=>[requestKey(b.participant,b.requestId),b]));
+  const top=bids[bids.length-1],order=orders[0];
+  const auditOrdered=audit.length===bids.length+3&&audit.length===a.seq&&
+    audit.every((event,i)=>event.seq===i+1&&event.kind===(i===0?"OPENED":i===audit.length-2?"CLOSED":i===audit.length-1?"SETTLED":"BID"))&&
+    bids.every((b,i)=>b.seq===i+2);
+  const requestLedger=requests.length===args.size+8&&byRequest.size===requests.length&&
+    byBid.size===bids.length&&bids.length===a.bidCount&&
+    bids.every(b=>{const r=byRequest.get(requestKey(b.participant,b.requestId));return r?.status==="ACCEPTED"&&r.amount===b.amount&&r.seq===b.seq})&&
+    requests.every(r=>{const b=byBid.get(requestKey(r.participant,r.requestId));return r.status==="ACCEPTED"?Boolean(b):!b&&r.seq===undefined&&["UNVERIFIED","LOW_BID"].includes(r.status)});
+  const eligibleBids=participants.length===Math.min(args.size,200)+1&&
+    participants.length===a.participantCount&&byParticipant.size===participants.length&&
+    bids.every((b,i)=>byParticipant.get(b.participant)?.verified===true&&
+      b.label===byParticipant.get(b.participant)?.label&&
+      b.amount>=Math.max(a.floor,i===0?0:bids[i-1].amount+100)&&b.amount<=100_000_000)&&
+    requests.every(r=>{const p=byParticipant.get(r.participant);return p!==undefined&&(p.verified?r.status!=="UNVERIFIED":r.status==="UNVERIFIED")});
+  const exactlyOneOrder=a.state==="settled"&&orders.length===1&&order.amount===args.expectedAmount&&
+    order.winner===expectedHash&&order.paymentKey==="settle:"+a._id&&order.state==="simulated";
+  const highestEligibleBid=top?.amount===args.expectedAmount&&top.participant===expectedHash&&
+    a.topBid===args.expectedAmount&&a.winner===expectedHash;
+  return {checks:{auditOrdered,requestLedger,eligibleBids,exactlyOneOrder,highestEligibleBid},
+    counts:{auditRows:audit.length,bidRows:bids.length,requestRows:requests.length,participantRows:participants.length,orderRows:orders.length}};
 }});
 export const labEnroll=internalMutation({args:{auction:auctionId,owner:v.string(),batch:v.array(v.object({token:v.string(),label:v.string(),verified:v.boolean()}))},handler:async(ctx,args)=>{
   const a=await getOwner(ctx,args.auction,args.owner);if(!a.testOnly||args.batch.length>200||a.participantCount!==1)throw Error("Lab only");
